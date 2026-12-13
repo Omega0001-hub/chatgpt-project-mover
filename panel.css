@@ -1,0 +1,542 @@
+/* すべて cpm- 接頭辞。ChatGPT 側の CSS と衝突させない。 */
+#cpm-root {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  z-index: 2147483000;
+}
+
+#cpm-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #171717;
+  color: #ececec;
+  border-left: 1px solid #3a3a3a;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.4);
+  z-index: 2147483000;
+}
+#cpm-panel[hidden] {
+  display: none;
+}
+
+.cpm-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cpm-title {
+  font-weight: 700;
+  font-size: 14px;
+  flex: 1;
+}
+.cpm-x {
+  border: 0;
+  background: transparent;
+  color: #b4b4b4;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.cpm-x:hover {
+  color: #fff;
+}
+
+.cpm-tools {
+  display: flex;
+  gap: 8px;
+}
+.cpm-tools--actions {
+  gap: 8px;
+}
+#cpm-back {
+  flex: 0 0 auto;
+  border: 1px solid #565656;
+  border-radius: 8px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+#cpm-back:hover {
+  background: #3a3a3a;
+}
+/* 主役のボタン */
+#cpm-chatgpt {
+  flex: 1;
+  border: 1px solid #10a37f;
+  border-radius: 8px;
+  background: #10a37f;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+#cpm-chatgpt:hover {
+  background: #0d8b6c;
+}
+#cpm-chatgpt:disabled,
+#cpm-back:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ChatGPT に分別させる（貼り付け欄） */
+.cpm-paste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #2f2f2f;
+  border-radius: 8px;
+  background: #1b1b1b;
+}
+.cpm-paste-note {
+  font-size: 12px;
+  color: #b4b4b4;
+}
+/* コピー完了のバナー（大きく気づけるように） */
+.cpm-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 2px solid #10a37f;
+  border-radius: 8px;
+  background: #10362c;
+  color: #ececec;
+}
+.cpm-banner[hidden] {
+  display: none;
+}
+.cpm-banner--warn {
+  border-color: #d99b3d;
+  background: #3b3021;
+}
+.cpm-banner-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #8ad9c3;
+}
+.cpm-banner--warn .cpm-banner-title {
+  color: #ffd08a;
+}
+.cpm-steps {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cpm-newchat {
+  align-self: flex-start;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #10a37f;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cpm-newchat:hover {
+  background: #0d8b6c;
+}
+/* 次に貼り付ける欄を光らせる */
+.cpm-needs-paste {
+  border-color: #10a37f !important;
+  box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.35);
+  animation: cpm-glow 1.6s ease-in-out infinite;
+}
+@keyframes cpm-glow {
+  50% {
+    box-shadow: 0 0 0 6px rgba(16, 163, 127, 0.12);
+  }
+}
+#cpm-paste-text {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  background: #212121;
+  color: #ececec;
+  font: inherit;
+  font-size: 12px;
+}
+.cpm-paste-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#cpm-paste-info {
+  flex: 1;
+  font-size: 11px;
+  color: #b4b4b4;
+}
+#cpm-import {
+  border: 1px solid #10a37f;
+  border-radius: 6px;
+  background: #10a37f;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+#cpm-filter,
+#cpm-project {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background: #212121;
+  color: #ececec;
+  font: inherit;
+}
+#cpm-filter {
+  flex: 1 1 60%;
+}
+#cpm-project {
+  flex: 0 1 40%;
+  padding: 4px 6px;
+  font-size: 12px;
+  color: #b4b4b4;
+}
+
+.cpm-status {
+  min-height: 1.4em;
+  color: #b4b4b4;
+  font-size: 12px;
+  word-break: break-word;
+}
+.cpm-status--error {
+  color: #ff9b9b;
+}
+
+.cpm-list {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid #2f2f2f;
+  border-radius: 8px;
+  background: #1b1b1b;
+}
+.cpm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #262626;
+  cursor: pointer;
+}
+.cpm-row:hover {
+  background: #232323;
+}
+.cpm-row--off {
+  opacity: 0.55;
+  cursor: default;
+}
+.cpm-row input {
+  flex: 0 0 auto;
+  accent-color: #10a37f;
+}
+.cpm-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpm-tag {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: #b4b4b4;
+  background: #2a2a2a;
+  border-radius: 999px;
+  padding: 1px 7px;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpm-tag--proj {
+  color: #8ad9c3;
+  background: #1d3b33;
+}
+.cpm-tag--warn {
+  color: #ffd08a;
+  background: #3b3021;
+}
+
+.cpm-empty {
+  padding: 16px;
+  color: #888;
+  text-align: center;
+}
+
+/* 未分別の件数と一覧 */
+.cpm-unassigned-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cpm-unassigned-count {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd08a;
+}
+.cpm-unassigned-count--done {
+  color: #8ad9c3;
+}
+.cpm-unassigned-btn {
+  flex: 0 0 auto;
+  border: 1px solid #565656;
+  border-radius: 8px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.cpm-unassigned-btn:hover {
+  background: #3a3a3a;
+}
+.cpm-unassigned-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cpm-tag--date {
+  color: #9a9a9a;
+}
+
+/* 自動分別の提案 */
+.cpm-group {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8ad9c3;
+  background: #1f1f1f;
+  border-bottom: 1px solid #2f2f2f;
+  cursor: pointer;
+  user-select: none;
+}
+.cpm-garrow {
+  flex: 0 0 auto;
+  width: 10px;
+  color: #8ad9c3;
+}
+.cpm-gname {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpm-gcount {
+  flex: 0 0 auto;
+  font-weight: 400;
+  color: #7a7a7a;
+}
+.cpm-gbody[hidden] {
+  display: none;
+}
+.cpm-pitem {
+  padding: 6px 10px 8px;
+  border-bottom: 1px solid #262626;
+}
+.cpm-prow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.cpm-prow input {
+  flex: 0 0 auto;
+  accent-color: #10a37f;
+}
+.cpm-psel {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 1px 4px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background: transparent;
+  color: #9a9a9a;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.cpm-reclass {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #b4b4b4;
+  cursor: pointer;
+  user-select: none;
+}
+/* ページ側の input リセットに負けないよう、自前の見た目を描く */
+#cpm-root .cpm-reclass input[type='checkbox'],
+#cpm-root .cpm-group input[type='checkbox'] {
+  flex: 0 0 auto;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #6b6b6b;
+  border-radius: 4px;
+  background: #1b1b1b;
+  cursor: pointer;
+  opacity: 1;
+}
+#cpm-root .cpm-reclass input[type='checkbox']:checked,
+#cpm-root .cpm-group input[type='checkbox']:checked {
+  background: #10a37f;
+  border-color: #10a37f;
+}
+#cpm-root .cpm-reclass input[type='checkbox']:checked::after,
+#cpm-root .cpm-group input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#cpm-root .cpm-reclass input[type='checkbox']:disabled,
+#cpm-root .cpm-group input[type='checkbox']:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cpm-prow--off {
+  opacity: 0.55;
+}
+
+.cpm-done {
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #1f1f1f;
+  max-height: 35vh;
+  overflow: auto;
+}
+.cpm-done[hidden] {
+  display: none;
+}
+.cpm-result {
+  font-size: 18px;
+  font-weight: 700;
+  color: #8ad9c3;
+}
+.cpm-result--warn {
+  color: #ffd08a;
+}
+.cpm-fails {
+  margin: 6px 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+.cpm-fails li {
+  margin: 2px 0;
+}
+.cpm-reason {
+  color: #b4b4b4;
+}
+.cpm-reload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b4b4b4;
+}
+.cpm-reload button {
+  border: 1px solid #565656;
+  border-radius: 6px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.cpm-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cpm-spacer {
+  flex: 1;
+}
+#cpm-progress {
+  font-size: 12px;
+  color: #b4b4b4;
+}
+#cpm-move,
+#cpm-stop,
+#cpm-apply {
+  border: 1px solid #565656;
+  border-radius: 8px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+#cpm-move.cpm-primary,
+#cpm-apply.cpm-primary {
+  background: #10a37f;
+  border-color: #10a37f;
+  color: #fff;
+  font-weight: 600;
+}
+#cpm-move:disabled,
+#cpm-stop:disabled,
+#cpm-apply:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#cpm-move[hidden],
+#cpm-apply[hidden],
+#cpm-back[hidden],
+#cpm-chatgpt[hidden],
+#cpm-paste[hidden],
+#cpm-list[hidden],
+#cpm-proposal[hidden],
+#cpm-project[hidden] {
+  display: none;
+}

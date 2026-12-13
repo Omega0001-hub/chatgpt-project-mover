@@ -1,0 +1,17 @@
+# 環境・秘密情報（コミットしない）
+.env
+.env.*
+*.pem
+*.key
+
+# 依存・ビルド
+node_modules/
+dist/
+
+# OS・エディタのゴミ
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+.vscode/
+.idea/
