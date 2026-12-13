@@ -537,6 +537,156 @@
 #cpm-paste[hidden],
 #cpm-list[hidden],
 #cpm-proposal[hidden],
-#cpm-project[hidden] {
+#cpm-undo[hidden],
+#cpm-project[hidden],
+.cpm-reclass[hidden],
+.cpm-dup[hidden],
+.cpm-confirm[hidden] {
   display: none;
+}
+
+/* パネル幅のドラッグ変更（左端） */
+.cpm-resize {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+  z-index: 5;
+}
+.cpm-resize:hover {
+  background: rgba(16, 163, 127, 0.3);
+}
+
+/* 同名プロジェクトの警告 */
+.cpm-dup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid #d99b3d;
+  border-radius: 8px;
+  background: #3b3021;
+  font-size: 12px;
+}
+.cpm-dup-title {
+  font-weight: 700;
+  color: #ffd08a;
+}
+.cpm-dup-line {
+  color: #e8d5b5;
+  word-break: break-word;
+}
+.cpm-dup-btn {
+  align-self: flex-start;
+  border: 1px solid #d99b3d;
+  border-radius: 6px;
+  background: #5a4527;
+  color: #ffe3b0;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.cpm-dup-btn:hover {
+  background: #6b5230;
+}
+
+/* 確認ダイアログ（実行する／やめる） */
+.cpm-confirm {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 10;
+}
+.cpm-confirm-card {
+  width: 100%;
+  max-height: 80%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+  background: #1f1f1f;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.cpm-confirm-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.cpm-confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: #cfcfcf;
+  word-break: break-word;
+}
+.cpm-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.cpm-confirm-actions button {
+  border: 1px solid #565656;
+  border-radius: 8px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.cpm-confirm-actions button.cpm-primary {
+  background: #10a37f;
+  border-color: #10a37f;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 完了表示の変化と「続けて分別」 */
+.cpm-shift {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #b4b4b4;
+}
+.cpm-continue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b4b4b4;
+}
+.cpm-continue button {
+  border: 1px solid #10a37f;
+  border-radius: 6px;
+  background: #10a37f;
+  color: #fff;
+  font: inherit;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+#cpm-undo {
+  border: 1px solid #565656;
+  border-radius: 8px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+#cpm-undo:hover {
+  background: #3a3a3a;
+}
+#cpm-undo:disabled {
+  opacity: 0.45;
+  cursor: default;
 }

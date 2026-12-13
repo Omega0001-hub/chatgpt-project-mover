@@ -17,6 +17,7 @@
     projectConversations: (id) => `/backend-api/gizmos/${encodeURIComponent(id)}/conversations`,
     createProject: '/backend-api/projects', // POST { name, ... } -> { resource: { gizmo } }
     conversation: (id) => `/backend-api/conversation/${encodeURIComponent(id)}`, // PATCH { gizmo_id }
+    deleteProject: (id) => `/backend-api/gizmos/${encodeURIComponent(id)}`, // DELETE（空の重複削除用・未検証）
   };
 
   const PAGE_SIZE = 100;
@@ -195,6 +196,10 @@
     reloadTimer: 0,
     unassignedOnly: false, // 未分別チャットだけを表示中か
     unassignedRows: [], // 未分別一覧の行（チェックボックスと移動先）
+    batchBase: 0, // 連続分別で既に処理した件数
+    batchTotal: 0, // 連続分別の全体件数（最初のプロンプト生成時に固定）
+    applyRun: false, // 提案適用の移動中か（完了表示用）
+    dupGroups: [], // 同名プロジェクトの組
   };
 
   const h = (tag, props = {}, ...children) => {
@@ -236,6 +241,60 @@
     text: '未分別を見る',
     title: 'プロジェクトに入っていないチャットだけを表示します',
   });
+  const undoBtn = h('button', {
+    id: 'cpm-undo',
+    type: 'button',
+    text: '直前の振り分けを取り消す',
+    title: '前回の移動を元のプロジェクトへ戻します',
+    hidden: 'hidden',
+  });
+  const resizeHandle = h('div', { id: 'cpm-resize', class: 'cpm-resize', title: 'ドラッグで幅を変更' });
+  const dupEl = h('div', { id: 'cpm-dup', class: 'cpm-dup', hidden: 'hidden' });
+
+  // 幅・取り消しログは拡張のローカルストレージのみ（外部送信なし）
+  const STORE_KEYS = {
+    width: 'cpmPanelWidth',
+    undo: 'cpmLastMoveLog',
+  };
+  const storeGet = (key, cb) =>
+    chrome.storage?.local?.get?.(key, (d) => {
+      void chrome.runtime.lastError;
+      cb(d?.[key]);
+    });
+  const storeSet = (key, value) =>
+    chrome.storage?.local?.set?.({ [key]: value }, () => void chrome.runtime.lastError);
+  const storeRemove = (key) => chrome.storage?.local?.remove?.(key, () => void chrome.runtime.lastError);
+  const readStore = (key) => new Promise((res) => storeGet(key, res));
+
+  // 1画面で「実行する／やめる」を選ぶ確認ダイアログ（ネイティブ confirm は文言を変えられないため）
+  const confirmTitle = h('div', { class: 'cpm-confirm-title' });
+  const confirmBody = h('div', { class: 'cpm-confirm-body' });
+  const confirmOk = h('button', { id: 'cpm-confirm-ok', class: 'cpm-primary', type: 'button', text: '実行する' });
+  const confirmCancel = h('button', { id: 'cpm-confirm-cancel', type: 'button', text: 'やめる' });
+  const confirmEl = h(
+    'div',
+    { id: 'cpm-confirm', class: 'cpm-confirm', hidden: 'hidden' },
+    h('div', { class: 'cpm-confirm-card' }, confirmTitle, confirmBody, h('div', { class: 'cpm-confirm-actions' }, confirmCancel, confirmOk)),
+  );
+  let confirmResolve = null;
+
+  function askConfirm(title, lines, { okText = '実行する', cancelText = 'やめる' } = {}) {
+    if (confirmResolve) return Promise.resolve(false);
+    confirmTitle.textContent = title;
+    confirmBody.replaceChildren(...lines.map((t) => h('div', { text: t })));
+    confirmOk.textContent = okText;
+    confirmCancel.textContent = cancelText;
+    confirmEl.hidden = false;
+    return new Promise((resolve) => {
+      confirmResolve = (ok) => {
+        confirmResolve = null;
+        confirmEl.hidden = true;
+        resolve(ok);
+      };
+    });
+  }
+  confirmOk.addEventListener('click', () => confirmResolve?.(true));
+  confirmCancel.addEventListener('click', () => confirmResolve?.(false));
 
   const reclassBox = h('input', { id: 'cpm-reclass', type: 'checkbox' });
   // input を label の中に入れる（for も付けると 2 回切り替わって動かない環境がある）
@@ -244,6 +303,13 @@
     { class: 'cpm-reclass' },
     reclassBox,
     h('span', { text: 'すでにプロジェクトに入っているチャットも分類し直す' }),
+  );
+  const changedOnlyBox = h('input', { id: 'cpm-changed-only', type: 'checkbox' });
+  const changedOnlyLabel = h(
+    'label',
+    { id: 'cpm-changed-only-label', class: 'cpm-reclass', hidden: 'hidden' },
+    changedOnlyBox,
+    h('span', { text: '変更がある行だけ表示' }),
   );
 
   const pasteText = h('textarea', {
@@ -298,6 +364,7 @@
     pasteInfo.textContent = info;
     pasteText.value = '';
     panel.hidden = false;
+    doneEl.hidden = true;
     pasteEl.hidden = false;
     proposalEl.hidden = true;
     listEl.hidden = true;
@@ -378,6 +445,7 @@
   const panel = h(
     'div',
     { id: 'cpm-panel', hidden: 'hidden' },
+    resizeHandle,
     h(
       'div',
       { class: 'cpm-head' },
@@ -385,15 +453,18 @@
       h('button', { class: 'cpm-x', type: 'button', 'aria-label': '閉じる', text: '×', on: { click: closePanel } }),
     ),
     h('div', { class: 'cpm-unassigned-bar' }, unassignedCount, unassignedBtn),
+    dupEl,
     h('div', { class: 'cpm-tools' }, filterInput, projectSelect),
     h('div', { class: 'cpm-tools cpm-tools--actions' }, chatGptBtn, backBtn),
     reclassLabel,
+    changedOnlyLabel,
     statusEl,
     pasteEl,
     proposalEl,
     listEl,
     doneEl,
-    h('div', { class: 'cpm-foot' }, progressEl, h('span', { class: 'cpm-spacer' }), stopBtn, applyBtn, moveBtn),
+    h('div', { class: 'cpm-foot' }, progressEl, h('span', { class: 'cpm-spacer' }), undoBtn, stopBtn, applyBtn, moveBtn),
+    confirmEl,
   );
 
   root.append(panel);
@@ -418,12 +489,45 @@
   backBtn.addEventListener('click', closeProposal);
   applyBtn.addEventListener('click', applyProposal);
   unassignedBtn.addEventListener('click', toggleUnassigned);
+  undoBtn.addEventListener('click', undoLastMove);
+  changedOnlyBox.addEventListener('change', renderProposal);
   // 貼り付け欄の「次はここ」の光りを、入力があった時点で消す
   pasteText.addEventListener('input', () => {
     pasteText.className = pasteText.value.trim() ? '' : 'cpm-needs-paste';
   });
 
+  // Esc: 確認ダイアログがあれば閉じる、なければパネルを閉じる（処理中は closePanel が確認する）
+  document.addEventListener?.('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    if (confirmResolve) return confirmResolve(false);
+    if (!panel.hidden) closePanel();
+  });
+
+  // パネル幅のドラッグ変更（保存して次回も維持）
+  resizeHandle.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault?.();
+    const startX = ev.clientX || 0;
+    const startW = panel.getBoundingClientRect?.().width || 420;
+    const move = (e) => {
+      const w = Math.min(900, Math.max(320, startW + (startX - (e.clientX || 0))));
+      panel.style.width = `${w}px`;
+    };
+    const up = () => {
+      document.removeEventListener?.('pointermove', move);
+      document.removeEventListener?.('pointerup', up);
+      const w = parseInt(panel.style.width, 10);
+      if (w) storeSet(STORE_KEYS.width, w);
+    };
+    document.addEventListener?.('pointermove', move);
+    document.addEventListener?.('pointerup', up);
+  });
+  storeGet(STORE_KEYS.width, (w) => {
+    const n = Number(w);
+    if (n >= 320 && n <= 900) panel.style.width = `${n}px`;
+  });
+
   restorePending(); // 再読み込み後の貼り付け待ち復元
+  renderUndoButton();
 
   stopBtn.addEventListener('click', () => {
     state.stop = true;
@@ -448,6 +552,8 @@
     projectSelect.disabled = busy;
     reclassBox.disabled = busy;
     unassignedBtn.disabled = busy;
+    undoBtn.disabled = busy;
+    changedOnlyBox.disabled = busy;
     for (const r of state.unassignedRows) {
       r.box.disabled = busy;
       r.select.disabled = busy;
@@ -486,6 +592,7 @@
       state.selected = new Set();
       renderProjects();
       renderList();
+      renderDuplicates();
       setStatus(`${conversations.length}件のチャット / ${projects.length}件のプロジェクト`);
     } catch (e) {
       setStatus(e.message || String(e), true);
@@ -516,6 +623,164 @@
     const n = unassignedChats().length;
     unassignedCount.textContent = n ? `未分別 ${n}件` : '全て分別済み';
     unassignedCount.classList.toggle('cpm-unassigned-count--done', !n);
+  }
+
+  // ---- 直前の振り分けを取り消す ----
+  function renderUndoButton() {
+    storeGet(STORE_KEYS.undo, (log) => {
+      const has = Array.isArray(log) && log.length > 0;
+      undoBtn.hidden = !has;
+      if (has) undoBtn.textContent = `直前の振り分けを取り消す（${log.length}件）`;
+    });
+  }
+
+  async function undoLastMove() {
+    if (state.busy) return;
+    const log = await readStore(STORE_KEYS.undo);
+    if (!Array.isArray(log) || !log.length) return setStatus('取り消せる移動がありません', true);
+    const lines = [
+      `${log.length}件を移動前のプロジェクトへ戻します。`,
+      ...log.slice(0, 8).map((e) => `・${e.title || e.id}`),
+      ...(log.length > 8 ? [`…ほか ${log.length - 8}件`] : []),
+      '',
+      '元が未所属だったチャットはプロジェクトから外します。',
+    ];
+    if (!(await askConfirm('直前の振り分けを取り消しますか？', lines, { okText: '取り消す' }))) return;
+
+    setBusy(true);
+    state.stop = false;
+    clearTimeout(state.reloadTimer);
+    doneEl.hidden = true;
+    let ok = 0;
+    const failed = [];
+    try {
+      for (const e of log) {
+        setStatus(`取り消し中…（${ok + failed.length + 1}/${log.length}件）`);
+        try {
+          const res = await api(EP.conversation(e.id), { method: 'PATCH', body: { gizmo_id: e.from || null } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const chat = state.conversations.find((c) => c.id === e.id);
+          if (chat) chat.projectId = e.from || null;
+          ok++;
+        } catch (err) {
+          failed.push({ title: e.title || e.id, reason: err.message || String(err) });
+        }
+        await sleep(rand(DELAY_MIN, DELAY_MAX));
+      }
+    } finally {
+      setBusy(false);
+      renderList();
+      renderUnassignedCount();
+    }
+    if (!failed.length) {
+      storeRemove(STORE_KEYS.undo);
+      renderUndoButton();
+    }
+    doneEl.replaceChildren(
+      h('div', {
+        class: `cpm-result${failed.length ? ' cpm-result--warn' : ''}`,
+        text: `取り消し: ${ok}件を元に戻しました${failed.length ? ` / 失敗 ${failed.length}件` : ''}`,
+      }),
+      ...(failed.length
+        ? [h('ul', { class: 'cpm-fails' }, ...failed.map((f) => h('li', {}, h('b', { text: f.title }), h('span', { class: 'cpm-reason', text: ` — ${f.reason}` }))))]
+        : []),
+    );
+    doneEl.hidden = false;
+    setStatus('');
+  }
+
+  // ---- 同名プロジェクトの片付け ----
+  function renderDuplicates() {
+    const map = new Map();
+    for (const p of state.projects) {
+      const k = String(p.name).trim().toLowerCase();
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(p);
+    }
+    state.dupGroups = [...map.values()].filter((g) => g.length > 1);
+    if (!state.dupGroups.length) {
+      dupEl.replaceChildren();
+      dupEl.hidden = true;
+      return;
+    }
+
+    const count = (id) => state.conversations.filter((c) => c.projectId === id).length;
+    const empties = [];
+    const lines = [];
+    for (const g of state.dupGroups) {
+      lines.push(`・${g[0].name} が ${g.length}個: ${g.map((p) => `${count(p.id)}件`).join(' / ')}`);
+      // 空の重複だけを候補に。チャット入りは削除しない（1個は必ず残す）
+      const ordered = [...g].sort((a, b) => (count(b.id) > 0 ? 1 : 0) - (count(a.id) > 0 ? 1 : 0));
+      for (const p of ordered.slice(1)) if (!count(p.id)) empties.push(p);
+    }
+
+    dupEl.replaceChildren(
+      h('div', { class: 'cpm-dup-title', text: `⚠ 同名プロジェクトが ${state.dupGroups.length}組あります` }),
+      ...lines.map((t) => h('div', { class: 'cpm-dup-line', text: t })),
+      empties.length
+        ? h('button', {
+            type: 'button',
+            class: 'cpm-dup-btn',
+            text: `空の重複 ${empties.length}件を削除`,
+            on: { click: () => cleanDuplicates(empties) },
+          })
+        : h('div', { class: 'cpm-dup-line', text: '空の重複はありません（チャット入りは削除しません）' }),
+    );
+    dupEl.hidden = false;
+  }
+
+  async function cleanDuplicates(cands) {
+    if (state.busy || !cands.length) return;
+    const lines = ['次のプロジェクトを削除します:', ...cands.map((p) => `・${p.name}`), '', 'チャットが 1 件でも入っていたら削除しません。'];
+    if (!(await askConfirm('空の重複を削除しますか？', lines, { okText: '削除する' }))) return;
+
+    setBusy(true);
+    let ok = 0;
+    const failed = [];
+    try {
+      for (const p of cands) {
+        setStatus(`削除中…（${p.name}）`);
+        try {
+          // 削除前に本当に空か確認する（消してはいけないデータを守る）
+          const q = new URLSearchParams({ cursor: '0', limit: '1' });
+          const chk = await api(`${EP.projectConversations(p.id)}?${q}`);
+          if (chk.ok) {
+            const body = await chk.json().catch(() => ({}));
+            if ((body.items || []).length) {
+              failed.push({ title: p.name, reason: 'チャットが入っているため中止' });
+              continue;
+            }
+          }
+          const res = await api(EP.deleteProject(p.id), { method: 'DELETE' });
+          if (!res.ok) {
+            failed.push({ title: p.name, reason: `HTTP ${res.status}` });
+            continue;
+          }
+          state.projects = state.projects.filter((x) => x.id !== p.id);
+          ok++;
+        } catch (e) {
+          failed.push({ title: p.name, reason: e.message || String(e) });
+        }
+        await sleep(rand(DELAY_MIN, DELAY_MAX));
+      }
+    } finally {
+      setBusy(false);
+      renderProjects();
+      renderDuplicates();
+      renderList();
+      renderUnassignedCount();
+    }
+    doneEl.replaceChildren(
+      h('div', {
+        class: `cpm-result${failed.length ? ' cpm-result--warn' : ''}`,
+        text: `空の重複を ${ok}件削除しました${failed.length ? ` / 失敗 ${failed.length}件` : ''}`,
+      }),
+      ...(failed.length
+        ? [h('ul', { class: 'cpm-fails' }, ...failed.map((f) => h('li', {}, h('b', { text: f.title }), h('span', { class: 'cpm-reason', text: ` — ${f.reason}` }))))]
+        : []),
+    );
+    doneEl.hidden = false;
+    setStatus('');
   }
 
   // 「未分別を見る」と全件表示の切り替え
@@ -658,8 +923,9 @@
   }
 
   // 移動本体（手動・提案適用の共通処理）。実行したら true
-  async function runMoves(items, { force = false } = {}) {
+  async function runMoves(items, { force = false, skipConfirm = false } = {}) {
     if ((state.busy && !force) || !items.length) return false;
+    const before = unassignedChats().length;
     const brief = new Map();
     for (const { targetId } of items) {
       const name = state.projects.find((p) => p.id === targetId)?.name || targetId;
@@ -669,7 +935,7 @@
       brief.size === 1
         ? `「${[...brief.keys()][0]}」へ`
         : `（${[...brief].map(([name, count]) => `「${name}」${count}件`).join('、')}）へ`;
-    if (!confirm(`${items.length}件を${where}移動します。よろしいですか？`)) return false;
+    if (!skipConfirm && !confirm(`${items.length}件を${where}移動します。よろしいですか？`)) return false;
 
     setBusy(true);
     state.stop = false;
@@ -679,16 +945,22 @@
 
     let done = 0;
     const failed = [];
+    const undoLog = [];
     try {
       for (const { chat, targetId } of items) {
         if (state.stop) break;
         progressEl.textContent = `${done}/${items.length}件 移動中…`;
         setStatus(`移動中 ${done}/${items.length}件…（${chat.title}）`);
         try {
+          const from = chat.projectId || null;
           const res = await api(EP.conversation(chat.id), { method: 'PATCH', body: { gizmo_id: targetId } });
           if (res.ok) {
             chat.projectId = targetId;
             state.selected.delete(chat.id);
+            // 取り消し用ログ（成功した分だけ）。自動再読み込み後も使えるよう都度保存する
+            undoLog.push({ id: chat.id, title: chat.title, from, to: targetId });
+            storeSet(STORE_KEYS.undo, undoLog);
+            renderUndoButton();
             renderUnassignedCount(); // 未分別の件数をその場で減らす
           } else {
             const detail = (await res.text().catch(() => '')).slice(0, 160);
@@ -704,18 +976,22 @@
     } finally {
       setBusy(false);
       renderList();
-      showResult(done, items.length, failed);
-    }
+      const after = unassignedChats().length;
+      const rest = state.applyRun && !reclassBox.checked ? after : 0;
+      showResult(done, items.length, failed, { before, after, rest });
 
-    // 全部成功したときだけ、完了表示を 2 秒見せてから自動再読み込み
-    if (!failed.length && !state.stop) {
-      state.reloadTimer = setTimeout(() => location.reload(), 2000);
+      // 全部成功したときだけ、完了表示を 2 秒見せてから自動再読み込み。
+      // 続けて分別する残りがあるときは、ボタンを消さないよう読み込まない。
+      if (!failed.length && !state.stop && !rest) {
+        state.reloadTimer = setTimeout(() => location.reload(), 2000);
+      }
+      state.applyRun = false;
     }
     return true;
   }
 
   // ---- ChatGPT に分別させる（プロンプトをコピー → 出力を貼り付け） ----
-  async function openChatGptMode() {
+  async function openChatGptMode({ continuing = false } = {}) {
     if (state.busy) return;
     if (!proposalEl.hidden || !pasteEl.hidden) return;
     if (!state.conversations.length) return setStatus('一覧の読み込みが終わってから押してください', true);
@@ -725,13 +1001,19 @@
     if (!pool.length) {
       return setStatus(includeAssigned ? '対象のチャットがありません' : 'プロジェクト未所属のチャットがありません', true);
     }
-    const chats = pool.slice(0, PROMPT_BATCH); // 100 件ずつ分割
+    // 100 件ずつ。続けて分別するときは全体の進捗を引き継ぐ
+    if (!continuing) {
+      state.batchBase = 0;
+      state.batchTotal = pool.length;
+    }
+    const chats = pool.slice(0, PROMPT_BATCH);
     state.promptChats = chats;
     state.proposals = [];
 
     const prompt = buildPrompt(chats, state.projects, includeAssigned);
     const rest = pool.length - chats.length;
-    const info = `対象 ${chats.length}件${rest ? `（残り ${rest}件は適用後にもう一度押すと次の${PROMPT_BATCH}件）` : ''}${includeAssigned ? ' / 所属済みも対象' : ''}`;
+    const progress = state.batchTotal > chats.length ? `全体進捗 ${state.batchBase}/${state.batchTotal}件（今回 ${chats.length}件）` : `対象 ${chats.length}件`;
+    const info = `${progress}${rest ? ` / 残り ${rest}件` : ''}${includeAssigned ? ' / 所属済みも対象' : ''}`;
     showPasteView(info);
 
     let copied = false;
@@ -833,6 +1115,8 @@
       }
     });
     state.proposals = [...[...groups.values()].flat(), ...unmatched];
+    changedOnlyBox.checked = false;
+    changedOnlyLabel.hidden = false;
     renderProposal();
     clearPending();
 
@@ -866,6 +1150,8 @@
     applyBtn.hidden = true;
     backBtn.hidden = true;
     chatGptBtn.hidden = false;
+    changedOnlyLabel.hidden = true;
+    changedOnlyBox.checked = false;
     state.proposals = [];
     state.promptChats = [];
     clearPending();
@@ -874,15 +1160,20 @@
 
   function renderProposal() {
     const frag = document.createDocumentFragment();
+    const pool = changedOnlyBox.checked
+      ? state.proposals.filter((e) => !(e.chat.projectId && e.select && e.select.value === e.chat.projectId))
+      : state.proposals;
     let i = 0;
-    while (i < state.proposals.length) {
-      const group = state.proposals[i].ruleProject || '未分類';
+    while (i < pool.length) {
+      const group = pool[i].ruleProject || '未分類';
       let j = i + 1;
-      while (j < state.proposals.length && (state.proposals[j].ruleProject || '未分類') === group) j++;
-      frag.append(proposalGroup(group, state.proposals.slice(i, j)));
+      while (j < pool.length && (pool[j].ruleProject || '未分類') === group) j++;
+      frag.append(proposalGroup(group, pool.slice(i, j)));
       i = j;
     }
-    if (!state.proposals.length) frag.append(h('div', { class: 'cpm-empty', text: '未所属のチャットがありません' }));
+    if (!pool.length) {
+      frag.append(h('div', { class: 'cpm-empty', text: changedOnlyBox.checked ? '変更がある行はありません' : '未所属のチャットがありません' }));
+    }
     proposalEl.replaceChildren(frag);
   }
 
@@ -928,11 +1219,14 @@
     const existing = entry.ruleProject ? findProjectByName(entry.ruleProject) : null;
     const fallback = existing ? existing.id : entry.ruleProject ? `new:${entry.ruleProject}` : '';
     const currentId = entry.chat.projectId || '';
-    const unchanged = !!currentId && fallback === currentId;
+    // フィルタで描き直しても、手で変えたチェックと移動先を失わない
+    const prevValue = entry.select ? entry.select.value : fallback;
+    const prevChecked = entry.box ? entry.box.checked : !!fallback;
+    const unchanged = !!currentId && prevValue === currentId;
 
     const box = h('input', {
       type: 'checkbox',
-      ...(fallback && !unchanged ? { checked: 'checked' } : {}),
+      ...(prevChecked && !unchanged ? { checked: 'checked' } : {}),
       ...(unchanged ? { disabled: 'disabled' } : {}),
     });
     const select = h('select', { class: 'cpm-psel' });
@@ -941,7 +1235,7 @@
     if (entry.ruleProject && !existing) {
       select.append(h('option', { value: `new:${entry.ruleProject}`, text: `（新規作成）${entry.ruleProject}` }));
     }
-    select.value = fallback;
+    select.value = prevValue;
     entry.box = box;
     entry.select = select;
 
@@ -973,7 +1267,21 @@
 
     const wanted = [...new Set(picked.filter((e) => e.select.value.startsWith('new:')).map((e) => e.select.value.slice(4)))];
     const toCreate = wanted.filter((name) => !findProjectByName(name)); // 同名が既にあれば作らない
-    if (toCreate.length && !confirm(`次のプロジェクトを新規作成します:\n・${toCreate.join('\n・')}\n\n作成して移動しますか？`)) return;
+
+    // 確認は 1 回だけ。作成する名前・移動件数・移動先ごとの件数をまとめて出す
+    const brief = new Map();
+    for (const e of picked) {
+      const v = e.select.value;
+      const name = v.startsWith('new:') ? v.slice(4) : state.projects.find((p) => p.id === v)?.name || v;
+      brief.set(name, (brief.get(name) || 0) + 1);
+    }
+    const lines = [
+      `移動するチャット: ${picked.length}件`,
+      ...(toCreate.length ? ['新規作成するプロジェクト:', ...toCreate.map((n) => `・${n}`)] : []),
+      '移動先ごとの件数:',
+      ...[...brief].map(([name, n]) => `・${name} … ${n}件`),
+    ];
+    if (!(await askConfirm('この内容で実行しますか？', lines))) return;
 
     setBusy(true);
     const created = new Map();
@@ -1018,7 +1326,11 @@
         .map((e) => ({ chat: e.chat, targetId: idFor(e.select.value) }))
         .filter((i) => i.targetId);
       if (!items.length) return setStatus('移動先のプロジェクトがありません', true);
-      if (await runMoves(items, { force: true })) closeProposal();
+      state.applyRun = true; // 完了表示に「続けて分別」を出すため
+      if (await runMoves(items, { force: true, skipConfirm: true })) {
+        state.batchBase += items.length;
+        closeProposal();
+      }
     } catch (e) {
       setStatus(e.message || String(e), true);
     } finally {
@@ -1026,18 +1338,34 @@
     }
   }
 
-  function showResult(done, total, failed) {
+  function showResult(done, total, failed, change = {}) {
     const ok = done - failed.length;
     const big = failed.length ? `完了: 成功 ${ok}件 / 失敗 ${failed.length}件 / 処理 ${done}/${total}件` : `完了: 成功 ${ok}件`;
-    const autoReload = !failed.length && !state.stop;
+    const autoReload = !failed.length && !state.stop && !change.rest;
+    const shift =
+      Number.isFinite(change.before) && Number.isFinite(change.after)
+        ? h('div', {
+            class: 'cpm-shift',
+            text: change.before === change.after ? `未分別 ${change.before}件（変化なし）` : `未分別 ${change.before}件 → ${change.after}件`,
+          })
+        : null;
     doneEl.replaceChildren(
       ...[
         h('div', { class: `cpm-result${failed.length ? ' cpm-result--warn' : ''}`, text: `${big}${state.stop ? '（途中で停止）' : ''}` }),
+        shift,
         failed.length
           ? h(
               'ul',
               { class: 'cpm-fails' },
               ...failed.map((f) => h('li', {}, h('b', { text: f.title }), h('span', { class: 'cpm-reason', text: ` — ${f.reason}` }))),
+            )
+          : null,
+        change.rest
+          ? h(
+              'div',
+              { class: 'cpm-continue' },
+              h('span', { text: `残り${change.rest}件。続けて分別しますか？` }),
+              h('button', { type: 'button', text: '続けて分別する', on: { click: () => openChatGptMode({ continuing: true }) } }),
             )
           : null,
         h(
@@ -1048,7 +1376,9 @@
               ? '2秒後に自動で再読み込みします。'
               : failed.length
                 ? '失敗したチャットは上の一覧を確認してください。'
-                : '途中で停止しました。',
+                : change.rest
+                  ? '続けて分別すると残りを処理できます。'
+                  : '途中で停止しました。',
           }),
           h('button', { type: 'button', text: '再読み込み', on: { click: () => location.reload() } }),
         ),

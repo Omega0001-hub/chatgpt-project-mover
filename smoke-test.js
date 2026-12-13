@@ -101,7 +101,10 @@ global.fetch = async (url, opts = {}) => {
     });
   }
   if (opts.method === 'PATCH') {
-    if (u.includes('chat-d')) return { ok: false, status: 500, json: async () => ({}), text: async () => '{"detail":"boom"}' };
+    // chat-d は「移動に失敗する例」。取り消し（gizmo_id: null）は成功させる
+    if (u.includes('chat-d') && JSON.parse(opts.body || '{}').gizmo_id === P) {
+      return { ok: false, status: 500, json: async () => ({}), text: async () => '{"detail":"boom"}' };
+    }
     return json({ success: true });
   }
   return { ok: false, status: 404, json: async () => ({}), text: async () => '' };
@@ -294,6 +297,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   calls.length = 0;
   byId('cpm-apply').dispatch('click');
+  await sleep(30);
+  // 確認は 1 回だけ（作成・件数・移動先ごとの件数をまとめて表示）
+  assert.strictEqual(byId('cpm-confirm').hidden, false, 'single confirm dialog shown');
+  const confirmBody = text(byId('cpm-confirm'));
+  assert(confirmBody.includes('移動するチャット: 1件'), 'confirm shows move count: ' + confirmBody);
+  assert(confirmBody.includes('移動先ごとの件数'), 'confirm shows per-target counts');
+  byId('cpm-confirm-ok').dispatch('click');
   await sleep(900);
   const importedPatch = calls.filter((c) => c.method === 'PATCH');
   assert.strictEqual(importedPatch.length, 1, 'only approved chat moved');
@@ -331,9 +341,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   (function walk(e) { if (text(e) === '変更なし' && e.hidden !== true) sameTags.push(e); (e.children || []).forEach(walk); })(proposal);
   assert.strictEqual(sameTags.length, 2, '「変更なし」shown on 2 rows');
 
+  // 変更がある行だけ表示（表示だけの絞り込み）
+  assert.strictEqual(byId('cpm-changed-only-label').hidden, false, 'changed-only filter available');
+  byId('cpm-changed-only').checked = true;
+  byId('cpm-changed-only').dispatch('change');
+  const shownChanged = [];
+  (function walk(e) { if (String(e.className).includes('cpm-pitem')) shownChanged.push(e); (e.children || []).forEach(walk); })(proposal);
+  assert.strictEqual(shownChanged.length, 2, 'changed-only filter hides unchanged rows: ' + shownChanged.length);
+  assert(shownChanged.some((it) => text(it).includes('B free chat')), 'changed row stays visible');
+  byId('cpm-changed-only').checked = false;
+  byId('cpm-changed-only').dispatch('change');
+
   calls.length = 0;
   byId('cpm-apply').dispatch('click');
   byId('cpm-apply').dispatch('click'); // 連打しても重複作成しない
+  await sleep(30);
+  const reConfirm = text(byId('cpm-confirm'));
+  assert(reConfirm.includes('SchoolX'), 'confirm lists the project to create: ' + reConfirm);
+  assert(reConfirm.includes('移動先ごとの件数'), 'confirm shows per-target counts');
+  byId('cpm-confirm-ok').dispatch('click');
   await sleep(1000);
 
   const posts = calls.filter((c) => c.method === 'POST');
@@ -354,6 +380,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await sleep(50);
   calls.length = 0;
   byId('cpm-apply').dispatch('click');
+  await sleep(30);
+  byId('cpm-confirm-ok').dispatch('click');
   await sleep(1000);
   assert(!calls.some((c) => c.method === 'POST'), 'existing SchoolX reused (no POST)');
   const dupPatch = calls.filter((c) => c.method === 'PATCH');
@@ -361,6 +389,22 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   assert.strictEqual(dupPatch[0].u, '/backend-api/conversation/chat-d');
   assert.deepStrictEqual(JSON.parse(dupPatch[0].body), { gizmo_id: 'g-p-' + 'c'.repeat(32) });
 
+  // ---- 取り消し（直前の振り分けを元に戻す） ----
+  assert.strictEqual(byId('cpm-undo').hidden, false, 'undo button visible after a move');
+  assert(Array.isArray(store.cpmLastMoveLog) && store.cpmLastMoveLog.length === 1, 'move log saved to storage');
+  assert.strictEqual(store.cpmLastMoveLog[0].from, null, 'log keeps the previous project id');
+  calls.length = 0;
+  byId('cpm-undo').dispatch('click');
+  await sleep(50);
+  assert.strictEqual(byId('cpm-confirm').hidden, false, 'undo asks before moving back');
+  assert(text(byId('cpm-confirm')).includes('取り消し'), 'undo dialog text');
+  byId('cpm-confirm-ok').dispatch('click');
+  await sleep(900);
+  const undoPatch = calls.filter((c) => c.method === 'PATCH');
+  assert.strictEqual(undoPatch.length, 1, 'undo patches once: ' + undoPatch.length);
+  assert.strictEqual(undoPatch[0].u, '/backend-api/conversation/chat-d');
+  assert.deepStrictEqual(JSON.parse(undoPatch[0].body), { gizmo_id: null }, 'unassigned chat goes back to unassigned');
+  assert.strictEqual(byId('cpm-undo').hidden, true, 'undo button hidden after undo');
   // ---- 絞り込み → 手動移動 → 全件成功で自動再読み込み ----
   byId('cpm-filter').value = 'B free';
   byId('cpm-filter').dispatch('input');
@@ -413,6 +457,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   assert.strictEqual(freshId('cpm-paste-text').className, 'cpm-needs-paste', 'paste box glowing after restore');
   assert(text(freshId('cpm-copied')).includes('貼り付け待ちです'), 'restore banner: ' + text(freshId('cpm-copied')));
   assert(text(freshId('cpm-status')).includes('貼り付け待ち'), 'restore status: ' + text(freshId('cpm-status')));
+  assert(!freshId('cpm-auto'), 'auto toggle removed');
 
   console.log('SMOKE OK');
   console.log('result:', text(result));

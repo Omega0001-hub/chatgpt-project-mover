@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ChatGPT プロジェクト一括移動",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "chatgpt.com のチャットを既存のプロジェクトへ順番に移動します（自分用）。",
   "icons": {
     "16": "icon16.png",
