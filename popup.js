@@ -7,6 +7,8 @@
 //   onClicked の保険が chatgpt.com でも案内ポップアップを開いてしまう
 // という取りこぼしがあった。content script（chatgpt.com にしか存在しない）の
 // 応答を唯一の判定にすることで、タブ切り替え・ページ遷移の追随漏れもなくなる。
+window.applyPageI18n?.();
+
 const guide = document.getElementById('guide');
 
 document.getElementById('open').addEventListener('click', () => {

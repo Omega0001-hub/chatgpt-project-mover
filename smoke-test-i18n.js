@@ -151,7 +151,32 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const status = byId('cpm-status').textContent;
   assert(!/件の/.test(status), 'status not Japanese: ' + status);
 
-  console.log('I18N SMOKE OK');
+  
+
+// Referenced i18n keys (content.js t('key') + page data-i18n attrs) must exist in both locales.
+const ja = JSON.parse(fs.readFileSync(path.join(__dirname, '_locales/ja/messages.json'), 'utf8'));
+const en = JSON.parse(fs.readFileSync(path.join(__dirname, '_locales/en/messages.json'), 'utf8'));
+const js = fs.readFileSync(path.join(__dirname, 'content.js'), 'utf8');
+const re = /\bt\(\s*'([^']+)'/g;
+let m;
+const keys = new Set();
+while ((m = re.exec(js))) keys.add(m[1]);
+for (const f of ['popup.html', 'welcome.html', 'options.html', 'changelog.html', 'privacy.html']) {
+  const html = fs.readFileSync(path.join(__dirname, f), 'utf8');
+  const r = /data-i18n(?:-ph|-title)?="([^"]+)"/g;
+  let mm;
+  while ((mm = r.exec(html))) keys.add(mm[1]);
+}
+const all = [...keys].sort();
+const missingJa = all.filter((k) => !ja[k]);
+const missingEn = all.filter((k) => !en[k]);
+console.log('REF_TOTAL=' + all.length);
+console.log('MISSING_JA=' + missingJa.length);
+console.log('MISSING_EN=' + missingEn.length);
+assert.deepStrictEqual(missingJa, [], 'missing JA keys: ' + missingJa.join(', '));
+assert.deepStrictEqual(missingEn, [], 'missing EN keys: ' + missingEn.join(', '));
+console.log('I18N SMOKE OK');
+
 })().catch((e) => {
   console.error('I18N SMOKE FAIL:', e.stack || e.message);
   process.exit(1);

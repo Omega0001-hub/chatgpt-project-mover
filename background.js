@@ -89,3 +89,34 @@ chrome.commands?.onCommand?.addListener?.((command) => {
     });
   });
 });
+
+// content script?chatgpt.com?????????????????
+// content script ?? chrome-extension:// ???????????????????????
+// background?service worker?????
+chrome.runtime.onMessage?.addListener?.((msg, _sender, sendResponse) => {
+  if (msg?.type === 'open-options') {
+    try {
+      if (chrome.runtime.openOptionsPage) {
+        chrome.runtime.openOptionsPage(() => void chrome.runtime.lastError);
+      } else {
+        chrome.tabs.create({ url: chrome.runtime.getURL('options.html') });
+      }
+    } catch {
+      try { chrome.tabs.create({ url: chrome.runtime.getURL('options.html') }); } catch { /* ignore */ }
+    }
+    sendResponse?.({ ok: true });
+    return;
+  }
+  if (msg?.type === 'open-ext-page') {
+    const allowed = { 'options.html': 1, 'welcome.html': 1, 'changelog.html': 1, 'privacy.html': 1 };
+    const path = String(msg.path || '');
+    if (!allowed[path]) return;
+    const url = chrome.runtime.getURL(path);
+    if (path === 'options.html' && chrome.runtime.openOptionsPage) {
+      try { chrome.runtime.openOptionsPage(() => void chrome.runtime.lastError); } catch { chrome.tabs.create({ url }); }
+    } else {
+      try { chrome.tabs.create({ url }); } catch { /* ignore */ }
+    }
+    sendResponse?.({ ok: true });
+  }
+});

@@ -19,6 +19,8 @@ global.chrome = {
     setUninstallURL: (u) => { uninstallUrl = u; },
     onInstalled: { addListener: (fn) => { listeners.installed = fn; } },
     onStartup: { addListener: (fn) => { listeners.startup = fn; } },
+    onMessage: { addListener: (fn) => { listeners.message = fn; } },
+    openOptionsPage: (cb) => { global.__optionsOpened = (global.__optionsOpened || 0) + 1; if (cb) cb(); },
   },
   contextMenus: {
     removeAll: (cb) => cb && cb(),
@@ -76,5 +78,27 @@ assert.strictEqual(sentMessages.length, 2, 'other commands ignored');
 sendFails = true;
 listeners.command('toggle-panel');
 assert(createdTabs.some((t) => t.url === 'https://chatgpt.com/'), 'shortcut on other sites opens ChatGPT');
+
+
+// content script ??? open-options ?????????????
+assert(typeof listeners.message === 'function', 'onMessage listener registered');
+global.__optionsOpened = 0;
+let resp = null;
+listeners.message({ type: 'open-options' }, {}, (r) => { resp = r; });
+assert.strictEqual(global.__optionsOpened, 1, 'open-options calls openOptionsPage');
+assert.deepStrictEqual(resp, { ok: true }, 'open-options responds ok');
+
+// open-ext-page ????????????changelog/privacy ???
+const tabsBefore2 = createdTabs.length;
+resp = null;
+listeners.message({ type: 'open-ext-page', path: 'changelog.html' }, {}, (r) => { resp = r; });
+assert.strictEqual(createdTabs.length, tabsBefore2 + 1, 'open-ext-page opens tab');
+assert(createdTabs[createdTabs.length - 1].url.includes('changelog.html'), 'opens requested ext page');
+assert.deepStrictEqual(resp, { ok: true }, 'open-ext-page responds ok');
+
+// ????????????
+const tabsBefore3 = createdTabs.length;
+listeners.message({ type: 'open-ext-page', path: 'evil.html' }, {}, () => {});
+assert.strictEqual(createdTabs.length, tabsBefore3, 'disallowed ext page ignored');
 
 console.log('BACKGROUND SMOKE OK');

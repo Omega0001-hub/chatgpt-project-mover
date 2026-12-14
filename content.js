@@ -267,6 +267,14 @@
     return out;
   };
   const extUrl = (path) => { try { return chrome.runtime.getURL?.(path) || path; } catch { return path; } };
+  // content script ?? chrome-extension:// ??????????????????????
+  // background?service worker???????
+  const openExtPage = (path) => {
+    try {
+      const type = path === 'options.html' ? 'open-options' : 'open-ext-page';
+      chrome.runtime?.sendMessage?.({ type, path }, () => void chrome.runtime?.lastError);
+    } catch { /* ignore */ }
+  };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const rand = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
@@ -462,7 +470,7 @@
   const listEl = h('div', { id: 'cpm-list', class: 'cpm-list' });
   const proposalEl = h('div', { id: 'cpm-proposal', class: 'cpm-list', hidden: 'hidden' });
   const doneEl = h('div', { id: 'cpm-done', class: 'cpm-done', hidden: 'hidden' });
-  const progressEl = h('span', { id: 'cpm-progress', text: t('progressSelected', '0/0件選択', [0, 0]) });
+  const progressEl = h('span', { id: 'cpm-progress', text: t('progressSelected', '$1/$2件選択', [0, 0]) });
   const moveBtn = h('button', { id: 'cpm-move', class: 'cpm-primary', type: 'button', text: t('move', '移動する') });
   const applyBtn = h('button', { id: 'cpm-apply', class: 'cpm-primary', type: 'button', text: t('applyProposal', '提案を適用'), hidden: 'hidden' });
   const stopBtn = h('button', { id: 'cpm-stop', type: 'button', text: t('stop', '止める'), disabled: 'disabled' });
@@ -669,7 +677,7 @@
     savePending();
     for (const sel of [
       '[data-testid="create-new-chat-button"]',
-      'a[aria-label="新しいチャット"]',
+      'a[aria-label="???????"]',
       'a[aria-label="New chat"]',
       'nav a[href="/"]',
     ]) {
@@ -683,14 +691,14 @@
   }
 
   const panelTitleEl = h('span', { class: 'cpm-title', text: t('panelTitle', 'プロジェクト一括移動') });
-  const closeBtnEl = h('button', { class: 'cpm-x', type: 'button', 'aria-label': t('close', '閉じる'), text: '×', on: { click: closePanel } });
+  const closeBtnEl = h('button', { class: 'cpm-x', type: 'button', 'aria-label': t('close', '閉じる'), text: '?', on: { click: closePanel } });
   const versionBtnEl = h('button', {
     id: 'cpm-version',
     class: 'cpm-linkbtn',
     type: 'button',
     text: `v${CPM_VERSION}`,
     title: t('changelogTitle', '更新履歴'),
-    on: { click: () => { try { window.open?.(extUrl('changelog.html'), '_blank'); } catch { /* ignore */ } } },
+    on: { click: () => openExtPage('changelog.html') },
   });
   const feedbackLinkEl = h('a', {
     class: 'cpm-linkbtn',
@@ -699,12 +707,11 @@
     rel: 'noopener noreferrer',
     text: t('linkFeedback', '不具合報告・リクエスト'),
   });
-  const privacyLinkEl = h('a', {
+  const privacyLinkEl = h('button', {
     class: 'cpm-linkbtn',
-    href: extUrl('privacy.html'),
-    target: '_blank',
-    rel: 'noopener noreferrer',
+    type: 'button',
     text: t('linkPrivacy', 'プライバシー'),
+    on: { click: () => openExtPage('privacy.html') },
   });
   const donateLinkEl = h('a', {
     class: 'cpm-linkbtn cpm-linkbtn--donate',
@@ -717,16 +724,7 @@
     class: 'cpm-linkbtn',
     type: 'button',
     text: t('linkOptions', '設定'),
-    on: {
-      click: () => {
-        try {
-          if (chrome.runtime.openOptionsPage) chrome.runtime.openOptionsPage(() => void chrome.runtime.lastError);
-          else window.open?.(extUrl('options.html'), '_blank');
-        } catch {
-          window.open?.(extUrl('options.html'), '_blank');
-        }
-      },
-    },
+    on: { click: () => openExtPage('options.html') },
   });
   const linksEl = h('div', { id: 'cpm-links', class: 'cpm-links' }, versionBtnEl, feedbackLinkEl, privacyLinkEl, donateLinkEl, optionsBtnEl);
   const updateEl = h('div', { id: 'cpm-update', class: 'cpm-notice', hidden: 'hidden' });
@@ -992,7 +990,7 @@
           on: {
             click: () => {
               storeSet(STORE_KEYS.seenVersion, CPM_VERSION);
-              try { window.open?.(extUrl('changelog.html'), '_blank'); } catch { /* ignore */ }
+              openExtPage('changelog.html');
             },
           },
         }),

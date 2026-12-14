@@ -55,4 +55,6 @@
     if (document.documentElement) document.documentElement.lang = lang;
     return lang;
   };
+
+  window.applyPageI18n?.();
 })();
