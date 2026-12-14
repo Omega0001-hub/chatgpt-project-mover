@@ -1,0 +1,671 @@
+{
+  "appName": {
+    "message": "ChatGPT Project Bulk Mover"
+  },
+  "appDesc": {
+    "message": "Move ChatGPT chats into projects in bulk (for personal use)."
+  },
+  "actionTitle": {
+    "message": "Open/close the project bulk mover"
+  },
+  "cmdTogglePanel": {
+    "message": "Toggle the project bulk mover panel"
+  },
+  "ctxOpenPanel": {
+    "message": "Open project bulk sorter"
+  },
+  "popupGuide": {
+    "message": "This extension works on the ChatGPT site."
+  },
+  "popupOpenChatgpt": {
+    "message": "Open ChatGPT"
+  },
+  "popupNote": {
+    "message": "If nothing happens on the ChatGPT tab, reload the page and try again."
+  },
+  "welcomeTitle": {
+    "message": "Welcome to ChatGPT Project Bulk Mover"
+  },
+  "welcomeLead": {
+    "message": "Tidy up scattered chats into projects. The basic flow is two copy-pastes."
+  },
+  "step1Title": {
+    "message": "1. Create the prompt"
+  },
+  "step1Body": {
+    "message": "On a ChatGPT tab, click the extension icon to open the panel and press \"Let ChatGPT sort\". The numbered chat list is copied to your clipboard."
+  },
+  "step2Title": {
+    "message": "2. Paste it into ChatGPT"
+  },
+  "step2Body": {
+    "message": "Open a new ChatGPT chat, paste and send. Copy the JSON it returns."
+  },
+  "step3Title": {
+    "message": "3. Paste into the panel and review"
+  },
+  "step3Body": {
+    "message": "Paste the JSON into the panel, press \"Import result\", review the proposal, then press \"Apply proposal\". Nothing moves before that."
+  },
+  "pinTitle": {
+    "message": "Pin the extension icon"
+  },
+  "pinStep1": {
+    "message": "Click the puzzle-piece icon (Extensions menu) at the top-right of the toolbar"
+  },
+  "pinStep2": {
+    "message": "Click the pin next to \"ChatGPT Project Bulk Mover\""
+  },
+  "pinStep3": {
+    "message": "Once the icon appears in the toolbar, click it on a chatgpt.com tab to open/close the panel"
+  },
+  "pinStep4": {
+    "message": "You can also toggle the panel with Ctrl+Shift+P (Command+Shift+P on Mac). Change it at chrome://extensions/shortcuts."
+  },
+  "welcomeOpenChatgpt": {
+    "message": "Open ChatGPT"
+  },
+  "welcomeOptions": {
+    "message": "Open settings"
+  },
+  "welcomePrivacy": {
+    "message": "Privacy policy"
+  },
+  "welcomeNote": {
+    "message": "Note: this extension uses OpenAI's private internal API, which may change without notice. Test with 2-3 chats first."
+  },
+  "changelogTitle": {
+    "message": "Changelog"
+  },
+  "optionsTitle": {
+    "message": "Settings — ChatGPT Project Bulk Mover"
+  },
+  "optLanguage": {
+    "message": "Language"
+  },
+  "optLanguageAuto": {
+    "message": "Auto (browser language)"
+  },
+  "optLanguageJa": {
+    "message": "Japanese"
+  },
+  "optLanguageEn": {
+    "message": "English"
+  },
+  "optTheme": {
+    "message": "Theme (panel)"
+  },
+  "optThemeAuto": {
+    "message": "Auto (follow ChatGPT)"
+  },
+  "optThemeDark": {
+    "message": "Dark"
+  },
+  "optThemeLight": {
+    "message": "Light"
+  },
+  "optResetWidth": {
+    "message": "Reset panel width"
+  },
+  "optResetWidthBtn": {
+    "message": "Reset"
+  },
+  "optResetTutorial": {
+    "message": "Show the first-run tutorial again"
+  },
+  "optResetTutorialBtn": {
+    "message": "Allow showing it again"
+  },
+  "optResetRating": {
+    "message": "Reset the rating prompt"
+  },
+  "optResetRatingBtn": {
+    "message": "Reset"
+  },
+  "optSaved": {
+    "message": "Saved."
+  },
+  "optLinksTitle": {
+    "message": "Links"
+  },
+  "optPrivacy": {
+    "message": "Privacy policy"
+  },
+  "optChangelog": {
+    "message": "Changelog"
+  },
+  "optWelcome": {
+    "message": "Welcome page"
+  },
+  "optDonate": {
+    "message": "Donate (optional)"
+  },
+  "optShare": {
+    "message": "Share"
+  },
+  "optShareX": {
+    "message": "Share on X"
+  },
+  "optGithub": {
+    "message": "GitHub repository"
+  },
+  "optVersion": {
+    "message": "Version"
+  },
+  "optNote": {
+    "message": "Settings are stored only in this browser's extension storage. Nothing is sent externally."
+  },
+  "privacyTitle": {
+    "message": "Privacy Policy — ChatGPT Project Bulk Mover"
+  },
+  "privacyUpdated": {
+    "message": "Last updated: 2026"
+  },
+  "privacyP1": {
+    "message": "This extension is used to move chats into projects on chatgpt.com."
+  },
+  "privacyP2": {
+    "message": "Information collected: none. No analytics, tracking, advertising, or personal-data collection."
+  },
+  "privacyP3": {
+    "message": "Communication: only the chatgpt.com internal API. External sites such as GitHub are contacted only when you click a link yourself."
+  },
+  "privacyP4": {
+    "message": "Local storage: panel width, language/theme settings, tutorial-seen flag, the last move log (for undo), cumulative success count, and seen version are stored in chrome.storage.local. Nothing is sent externally."
+  },
+  "privacyP5": {
+    "message": "Tokens: access tokens are never stored; they are fetched from the page session each time and kept only in memory. Chat contents are never fetched or sent."
+  },
+  "privacyP6": {
+    "message": "Deletion: use the resets on the settings page, or uninstall the extension to erase stored data."
+  },
+  "panelTitle": {
+    "message": "Project Bulk Mover"
+  },
+  "filterPh": {
+    "message": "Filter by title"
+  },
+  "targetProjectPh": {
+    "message": "Target project…"
+  },
+  "move": {
+    "message": "Move"
+  },
+  "applyProposal": {
+    "message": "Apply proposal"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "chatgptSort": {
+    "message": "Let ChatGPT sort"
+  },
+  "chatgptSortTitle": {
+    "message": "Copies the sorting prompt"
+  },
+  "backToList": {
+    "message": "Back to list"
+  },
+  "viewUnassigned": {
+    "message": "View unassigned"
+  },
+  "viewAll": {
+    "message": "View all chats"
+  },
+  "undoMove": {
+    "message": "Undo last sort"
+  },
+  "resizeTitle": {
+    "message": "Drag to resize"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "reclassLabel": {
+    "message": "Also re-sort chats already in projects"
+  },
+  "changedOnlyLabel": {
+    "message": "Show changed rows only"
+  },
+  "pastePh": {
+    "message": "Paste ChatGPT's JSON output here"
+  },
+  "importResult": {
+    "message": "Import result"
+  },
+  "pasteNote": {
+    "message": "Paste ChatGPT's reply below and press \"Import result\" (nothing moves yet)."
+  },
+  "copyOkTitle": {
+    "message": "✅ Prompt copied!"
+  },
+  "copyRestoredTitle": {
+    "message": "📋 Waiting for a paste (prompt already copied)"
+  },
+  "copyWarnTitle": {
+    "message": "⚠️ Automatic copy failed"
+  },
+  "bannerStep1": {
+    "message": "Open a new ChatGPT chat"
+  },
+  "bannerStep2": {
+    "message": "Paste and send"
+  },
+  "bannerStep3": {
+    "message": "Paste the returned JSON below"
+  },
+  "openNewChat": {
+    "message": "Open new chat"
+  },
+  "restoredStatus": {
+    "message": "Waiting for a paste. Paste ChatGPT's JSON reply below"
+  },
+  "manualCopyStatus": {
+    "message": "Copy the text below manually, send it to ChatGPT, then paste the returned JSON here"
+  },
+  "manualCopyRestored": {
+    "message": "Automatic copy failed, so copy the text below manually and send it to ChatGPT"
+  },
+  "sessionFail": {
+    "message": "Failed to get the session (HTTP $1). Are you logged in to chatgpt.com?"
+  },
+  "noToken": {
+    "message": "accessToken is empty (not logged in). Log in and reload the page."
+  },
+  "chatListFail": {
+    "message": "Failed to load chats (HTTP $1)"
+  },
+  "projectListFail": {
+    "message": "Failed to load projects (HTTP $1)"
+  },
+  "untitled": {
+    "message": "(Untitled)"
+  },
+  "unnamedProject": {
+    "message": "(Unnamed project)"
+  },
+  "noPermissionSuffix": {
+    "message": " (no write permission)"
+  },
+  "unassignedCount": {
+    "message": "Unassigned: $1"
+  },
+  "allSorted": {
+    "message": "All sorted"
+  },
+  "undoBtnLabel": {
+    "message": "Undo last sort ($1)"
+  },
+  "undoNone": {
+    "message": "No move to undo"
+  },
+  "undoConfirmTitle": {
+    "message": "Undo the last sort?"
+  },
+  "undoConfirmLine": {
+    "message": "Move $1 chats back to their previous projects."
+  },
+  "undoMore": {
+    "message": "…and $1 more"
+  },
+  "undoNote": {
+    "message": "Chats that were unassigned will be removed from their projects."
+  },
+  "undoOk": {
+    "message": "Undo"
+  },
+  "undoing": {
+    "message": "Undoing… ($1/$2)"
+  },
+  "undoDone": {
+    "message": "Undo: moved $1 back"
+  },
+  "failSuffix": {
+    "message": " / $1 failed"
+  },
+  "dupTitle": {
+    "message": "⚠ $1 duplicate project names"
+  },
+  "dupGroup": {
+    "message": "$1 x$2: $3"
+  },
+  "dupEmptyNone": {
+    "message": "No empty duplicates (projects with chats are kept)"
+  },
+  "deleteDupBtn": {
+    "message": "Delete $1 empty duplicates"
+  },
+  "deleteDupTitle": {
+    "message": "Delete the empty duplicates?"
+  },
+  "deleteDupLine1": {
+    "message": "Delete these projects:"
+  },
+  "deleteDupNote": {
+    "message": "Anything containing chats will not be deleted."
+  },
+  "deleteOk": {
+    "message": "Delete"
+  },
+  "deleting": {
+    "message": "Deleting… ($1)"
+  },
+  "inProjectAbort": {
+    "message": "Aborted: project contains chats"
+  },
+  "deleteDone": {
+    "message": "Deleted $1 empty duplicates"
+  },
+  "unassignedOnlyStatus": {
+    "message": "Showing only unassigned chats (newest first)"
+  },
+  "customGptTag": {
+    "message": "Custom GPT (cannot move)"
+  },
+  "archivedTag": {
+    "message": "Archived"
+  },
+  "moveTargetPh": {
+    "message": "Choose destination…"
+  },
+  "cannotMoveCustom": {
+    "message": "Cannot move (custom GPT)"
+  },
+  "emptyFilter": {
+    "message": "No matching chats"
+  },
+  "emptyUnassigned": {
+    "message": "No unassigned chats"
+  },
+  "emptyChats": {
+    "message": "No chats"
+  },
+  "progressSelected": {
+    "message": "$1/$2 selected"
+  },
+  "unassignedNeedTarget": {
+    "message": "Choose a destination and check the chats to move"
+  },
+  "chooseTargetProject": {
+    "message": "Choose a target project"
+  },
+  "alreadyInTarget": {
+    "message": "Selected chats are already in \"$1\""
+  },
+  "chooseChats": {
+    "message": "Select chats to move"
+  },
+  "moveConfirm": {
+    "message": "Move $1 chats $2? Are you sure?"
+  },
+  "moveToOne": {
+    "message": "to \"$1\""
+  },
+  "moveToManyItem": {
+    "message": "\"$1\" x$2"
+  },
+  "movingStatus": {
+    "message": "Moving $1/$2… ($3)"
+  },
+  "stopWaitStatus": {
+    "message": "Will stop after the current chat finishes…"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "loadSummary": {
+    "message": "$1 chats / $2 projects"
+  },
+  "closeBusyConfirm": {
+    "message": "Still processing. Closing will interrupt it. Close anyway?"
+  },
+  "needLoadFirst": {
+    "message": "Wait for the list to load first"
+  },
+  "noTargetChats": {
+    "message": "No chats to sort"
+  },
+  "noUnassignedChats": {
+    "message": "No unassigned chats"
+  },
+  "batchProgress": {
+    "message": "Overall $1/$2 (this batch: $3)"
+  },
+  "targetCount": {
+    "message": "$1 to sort"
+  },
+  "restSuffix": {
+    "message": " / $1 remaining"
+  },
+  "inclAssignedSuffix": {
+    "message": " / includes assigned chats"
+  },
+  "currentProjectSuffix": {
+    "message": " (current: $1)"
+  },
+  "promptIntro": {
+    "message": "Help me organize my ChatGPT chat history into projects."
+  },
+  "promptExisting": {
+    "message": "# Existing projects (use these names as-is)"
+  },
+  "promptNone": {
+    "message": "- (none)"
+  },
+  "promptTitles": {
+    "message": "# Chat titles"
+  },
+  "promptInstructions": {
+    "message": "# Instructions"
+  },
+  "promptInst1": {
+    "message": "- Guess each chat's topic and assign it to one of the existing projects."
+  },
+  "promptInst2": {
+    "message": "- Reuse existing names as-is. Propose a new project name only when nothing fits."
+  },
+  "promptInst3": {
+    "message": "- Keep the total number of projects to about 10 or fewer."
+  },
+  "promptInst4": {
+    "message": "- If you cannot tell, set project to \"Unclassified\"."
+  },
+  "promptInst5": {
+    "message": "- Output every number exactly once (using the numbers above)."
+  },
+  "promptInstReclass": {
+    "message": "- Chats marked \"(current: …)\" are already in that project, but the current assignment may be wrong. Re-judge from the title."
+  },
+  "promptOutput": {
+    "message": "# Output format"
+  },
+  "promptOutputNote": {
+    "message": "Return only the following JSON (no explanation; a code block is fine):"
+  },
+  "pasteEmpty": {
+    "message": "The paste box is empty"
+  },
+  "promptPasteError": {
+    "message": "That looks like the sorting prompt itself. Paste ChatGPT's JSON reply instead"
+  },
+  "importFirst": {
+    "message": "Press \"Let ChatGPT sort\" first"
+  },
+  "jsonFail": {
+    "message": "Could not read the JSON: $1"
+  },
+  "assignmentsEmpty": {
+    "message": "assignments is empty"
+  },
+  "noUsableRows": {
+    "message": "No usable rows (all numbers were out of range)"
+  },
+  "unclassifiedWord": {
+    "message": "Unclassified"
+  },
+  "importSummaryMain": {
+    "message": "Imported $1 (unclassified $2"
+  },
+  "skipOutOfRange": {
+    "message": " / out of range $1"
+  },
+  "skipDup": {
+    "message": " / duplicates $1"
+  },
+  "skipMissing": {
+    "message": " / missing $1"
+  },
+  "summaryClose": {
+    "message": ")"
+  },
+  "groupCount": {
+    "message": " ($1)"
+  },
+  "chooseTargetPh2": {
+    "message": "(choose destination)"
+  },
+  "newProjectOpt": {
+    "message": "(new) $1"
+  },
+  "unchangedTag": {
+    "message": "Unchanged"
+  },
+  "emptyChangedOnly": {
+    "message": "No changed rows"
+  },
+  "emptyNoUnassigned": {
+    "message": "No unassigned chats"
+  },
+  "pickProposalStatus": {
+    "message": "Check at least one proposal row to apply"
+  },
+  "applyConfirmTitle": {
+    "message": "Apply this?"
+  },
+  "applyMoveCount": {
+    "message": "Chats to move: $1"
+  },
+  "applyNewProjects": {
+    "message": "Projects to create:"
+  },
+  "applyPerTarget": {
+    "message": "Chats per destination:"
+  },
+  "creatingProject": {
+    "message": "Creating project… ($1)"
+  },
+  "createFail": {
+    "message": "Failed to create project \"$1\" (HTTP $2)"
+  },
+  "createdProject": {
+    "message": "Created project: $1"
+  },
+  "refetchProjects": {
+    "message": "Reloading the project list…"
+  },
+  "noTargetProject": {
+    "message": "No destination project"
+  },
+  "resultSuccess": {
+    "message": "Done: $1 succeeded"
+  },
+  "resultWithFails": {
+    "message": "Done: $1 succeeded / $2 failed / processed $3/$4"
+  },
+  "stoppedSuffix": {
+    "message": " (stopped partway)"
+  },
+  "shiftNone": {
+    "message": "Unassigned: $1 (no change)"
+  },
+  "shiftChange": {
+    "message": "Unassigned: $1 → $2"
+  },
+  "continueRest": {
+    "message": "$1 remaining. Continue sorting?"
+  },
+  "continueBtn": {
+    "message": "Continue sorting"
+  },
+  "reloadAutoNote": {
+    "message": "Reloading automatically in 2 seconds."
+  },
+  "reloadFailNote": {
+    "message": "Check the failures listed above."
+  },
+  "reloadContinueNote": {
+    "message": "Continue sorting to process the rest."
+  },
+  "reloadStoppedNote": {
+    "message": "Stopped partway."
+  },
+  "reloadBtn": {
+    "message": "Reload"
+  },
+  "execute": {
+    "message": "Run"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "linkFeedback": {
+    "message": "Feedback / issues"
+  },
+  "linkPrivacy": {
+    "message": "Privacy"
+  },
+  "linkDonate": {
+    "message": "Donate"
+  },
+  "linkOptions": {
+    "message": "Settings"
+  },
+  "ratingText": {
+    "message": "If this helped, please rate it on the Chrome Web Store ★"
+  },
+  "ratingRate": {
+    "message": "Rate"
+  },
+  "ratingClose": {
+    "message": "No thanks"
+  },
+  "updateText": {
+    "message": "Updated to v$1. See what's new."
+  },
+  "updateDetails": {
+    "message": "What's new"
+  },
+  "tutTitle": {
+    "message": "Quick tour (first run only)"
+  },
+  "tutSkip": {
+    "message": "Skip"
+  },
+  "tutNext": {
+    "message": "Next"
+  },
+  "tutStep1": {
+    "message": "\"Let ChatGPT sort\" copies a prompt; paste ChatGPT's JSON reply back to get a sorting proposal (two copy-pastes)."
+  },
+  "tutStep2": {
+    "message": "Filter by title here, or view only unassigned chats."
+  },
+  "tutStep3": {
+    "message": "\"View unassigned\" shows only chats without a project, each with its own destination picker."
+  },
+  "tutStep4": {
+    "message": "\"Move\" moves the checked chats in bulk. The last move can be undone."
+  },
+  "unassignedTitle": {
+    "message": "Show only chats that are not in a project"
+  },
+  "undoTitle": {
+    "message": "Move the last batch back to its previous projects"
+  },
+  "movingProgress": {
+    "message": "$1/$2 moving…"
+  },
+  "doneProgress": {
+    "message": "$1/$2 done"
+  }
+}

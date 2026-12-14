@@ -1,0 +1,671 @@
+{
+  "appName": {
+    "message": "ChatGPT プロジェクト一括移動"
+  },
+  "appDesc": {
+    "message": "chatgpt.com のチャットをプロジェクトへまとめて移動します（自分用）。"
+  },
+  "actionTitle": {
+    "message": "プロジェクト一括移動を開く/閉じる"
+  },
+  "cmdTogglePanel": {
+    "message": "プロジェクト一括移動パネルの開閉"
+  },
+  "ctxOpenPanel": {
+    "message": "プロジェクト一括分別を開く"
+  },
+  "popupGuide": {
+    "message": "この拡張は ChatGPT のサイト上で使えます。"
+  },
+  "popupOpenChatgpt": {
+    "message": "ChatGPTを開く"
+  },
+  "popupNote": {
+    "message": "ChatGPTのタブで何も起きないときは、ページを再読み込みしてからもう一度押してください。"
+  },
+  "welcomeTitle": {
+    "message": "ChatGPT プロジェクト一括移動へようこそ"
+  },
+  "welcomeLead": {
+    "message": "散らかったチャットを、プロジェクトごとにまとめて片付けます。基本の使い方は「コピペ2回」です。"
+  },
+  "step1Title": {
+    "message": "① プロンプトを作る"
+  },
+  "step1Body": {
+    "message": "ChatGPTのタブで拡張アイコンを押してパネルを開き、「ChatGPTに分別させる」を押します。番号付きのチャット一覧がクリップボードにコピーされます。"
+  },
+  "step2Title": {
+    "message": "② ChatGPTに貼り付ける"
+  },
+  "step2Body": {
+    "message": "ChatGPTの新規チャットを開いて貼り付け、送信します。返ってきたJSONをコピーしてください。"
+  },
+  "step3Title": {
+    "message": "③ パネルに貼り付けて確認"
+  },
+  "step3Body": {
+    "message": "パネルの貼り付け欄にJSONを貼り、「結果を取り込む」を押します。提案を確認して「提案を適用」を押すまでは移動しません。"
+  },
+  "pinTitle": {
+    "message": "拡張アイコンをピン留めしよう"
+  },
+  "pinStep1": {
+    "message": "ツールバー右上のパズルピース（拡張機能メニュー）をクリック"
+  },
+  "pinStep2": {
+    "message": "「ChatGPT プロジェクト一括移動」の横のピンを押す"
+  },
+  "pinStep3": {
+    "message": "ツールバーにアイコンが出たら、chatgpt.com のタブでクリックしてパネルを開閉できます"
+  },
+  "pinStep4": {
+    "message": "キーボードの Ctrl+Shift+P（Macは Command+Shift+P）でも開閉できます。chrome://extensions/shortcuts で変更できます。"
+  },
+  "welcomeOpenChatgpt": {
+    "message": "ChatGPTを開く"
+  },
+  "welcomeOptions": {
+    "message": "設定を開く"
+  },
+  "welcomePrivacy": {
+    "message": "プライバシーポリシー"
+  },
+  "welcomeNote": {
+    "message": "注意: この拡張はOpenAIの非公開内部APIを使います。仕様変更で動かなくなることがあります。まず2〜3件でテストしてください。"
+  },
+  "changelogTitle": {
+    "message": "更新履歴"
+  },
+  "optionsTitle": {
+    "message": "設定 — ChatGPT プロジェクト一括移動"
+  },
+  "optLanguage": {
+    "message": "言語"
+  },
+  "optLanguageAuto": {
+    "message": "自動（ブラウザの言語）"
+  },
+  "optLanguageJa": {
+    "message": "日本語"
+  },
+  "optLanguageEn": {
+    "message": "English"
+  },
+  "optTheme": {
+    "message": "テーマ（パネル）"
+  },
+  "optThemeAuto": {
+    "message": "自動（ChatGPTに追随）"
+  },
+  "optThemeDark": {
+    "message": "ダーク"
+  },
+  "optThemeLight": {
+    "message": "ライト"
+  },
+  "optResetWidth": {
+    "message": "パネル幅をリセット"
+  },
+  "optResetWidthBtn": {
+    "message": "リセットする"
+  },
+  "optResetTutorial": {
+    "message": "初回チュートリアルを再表示"
+  },
+  "optResetTutorialBtn": {
+    "message": "再表示できるようにする"
+  },
+  "optResetRating": {
+    "message": "評価依頼をリセット"
+  },
+  "optResetRatingBtn": {
+    "message": "リセットする"
+  },
+  "optSaved": {
+    "message": "保存しました。"
+  },
+  "optLinksTitle": {
+    "message": "リンク"
+  },
+  "optPrivacy": {
+    "message": "プライバシーポリシー"
+  },
+  "optChangelog": {
+    "message": "更新履歴"
+  },
+  "optWelcome": {
+    "message": "ウェルカムページ"
+  },
+  "optDonate": {
+    "message": "寄付（任意）"
+  },
+  "optShare": {
+    "message": "シェア"
+  },
+  "optShareX": {
+    "message": "Xでシェア"
+  },
+  "optGithub": {
+    "message": "GitHubリポジトリ"
+  },
+  "optVersion": {
+    "message": "バージョン"
+  },
+  "optNote": {
+    "message": "設定はこのPCの拡張ストレージにだけ保存されます。外部送信はしません。"
+  },
+  "privacyTitle": {
+    "message": "プライバシーポリシー — ChatGPT プロジェクト一括移動"
+  },
+  "privacyUpdated": {
+    "message": "最終更新: 2026年"
+  },
+  "privacyP1": {
+    "message": "この拡張は、chatgpt.com 上でチャットをプロジェクトへ移動するために使います。"
+  },
+  "privacyP2": {
+    "message": "収集する情報: ありません。利用状況の解析、トラッキング、広告、個人情報の収集は行いません。"
+  },
+  "privacyP3": {
+    "message": "通信: chatgpt.com の内部APIのみです。GitHubや寄付ページなどの外部リンクを開く場合だけ、そのサイトへの通信が発生します（利用者自身のクリック時のみ）。"
+  },
+  "privacyP4": {
+    "message": "ローカル保存: パネル幅、言語・テーマ設定、チュートリアル表示済みフラグ、移動ログ（直前の取り消し用）、累計成功件数、表示済みバージョンだけを chrome.storage.local に保存します。外部送信はしません。"
+  },
+  "privacyP5": {
+    "message": "トークン: アクセストークンは保存せず、ページのログインセッションから毎回取得してメモリ上でのみ使います。チャット本文は取得・送信しません。"
+  },
+  "privacyP6": {
+    "message": "削除: 設定ページのリセットや、拡張のアンインストールで保存データは消えます。"
+  },
+  "panelTitle": {
+    "message": "プロジェクト一括移動"
+  },
+  "filterPh": {
+    "message": "タイトルで絞り込み"
+  },
+  "targetProjectPh": {
+    "message": "移動先プロジェクト…"
+  },
+  "move": {
+    "message": "移動する"
+  },
+  "applyProposal": {
+    "message": "提案を適用"
+  },
+  "stop": {
+    "message": "止める"
+  },
+  "chatgptSort": {
+    "message": "ChatGPTに分別させる"
+  },
+  "chatgptSortTitle": {
+    "message": "分別用プロンプトをコピーします"
+  },
+  "backToList": {
+    "message": "一覧に戻る"
+  },
+  "viewUnassigned": {
+    "message": "未分別を見る"
+  },
+  "viewAll": {
+    "message": "全チャットを見る"
+  },
+  "undoMove": {
+    "message": "直前の振り分けを取り消す"
+  },
+  "resizeTitle": {
+    "message": "ドラッグで幅を変更"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "reclassLabel": {
+    "message": "すでにプロジェクトに入っているチャットも分類し直す"
+  },
+  "changedOnlyLabel": {
+    "message": "変更がある行だけ表示"
+  },
+  "pastePh": {
+    "message": "ChatGPTの出力（JSON）をここに貼り付け"
+  },
+  "importResult": {
+    "message": "結果を取り込む"
+  },
+  "pasteNote": {
+    "message": "ChatGPTの返答を下の欄に貼り付けて「結果を取り込む」を押してください（この時点では移動しません）。"
+  },
+  "copyOkTitle": {
+    "message": "✅ プロンプトをコピーしました！"
+  },
+  "copyRestoredTitle": {
+    "message": "📋 貼り付け待ちです（プロンプトはコピー済み）"
+  },
+  "copyWarnTitle": {
+    "message": "⚠️ 自動コピーできませんでした"
+  },
+  "bannerStep1": {
+    "message": "ChatGPTの新規チャットを開く"
+  },
+  "bannerStep2": {
+    "message": "貼り付けて送信する"
+  },
+  "bannerStep3": {
+    "message": "返ってきたJSONを下の欄に貼る"
+  },
+  "openNewChat": {
+    "message": "新規チャットを開く"
+  },
+  "restoredStatus": {
+    "message": "貼り付け待ちです。ChatGPTの返信（JSON）を下の欄に貼ってください"
+  },
+  "manualCopyStatus": {
+    "message": "下の欄の文を手動でコピーしてChatGPTに送り、返ってきたJSONをこの欄に貼り付けてください"
+  },
+  "manualCopyRestored": {
+    "message": "自動コピーできなかったため、下の欄の文を手動でコピーしてChatGPTに送ってください"
+  },
+  "sessionFail": {
+    "message": "セッション取得に失敗 (HTTP $1)。chatgpt.com にログインしているか確認してください。"
+  },
+  "noToken": {
+    "message": "accessToken が空です（未ログイン）。ログインしてから再読み込みしてください。"
+  },
+  "chatListFail": {
+    "message": "チャット一覧の取得に失敗 (HTTP $1)"
+  },
+  "projectListFail": {
+    "message": "プロジェクト一覧の取得に失敗 (HTTP $1)"
+  },
+  "untitled": {
+    "message": "(無題)"
+  },
+  "unnamedProject": {
+    "message": "(無名のプロジェクト)"
+  },
+  "noPermissionSuffix": {
+    "message": "（書き込み権限なし）"
+  },
+  "unassignedCount": {
+    "message": "未分別 $1件"
+  },
+  "allSorted": {
+    "message": "全て分別済み"
+  },
+  "undoBtnLabel": {
+    "message": "直前の振り分けを取り消す（$1件）"
+  },
+  "undoNone": {
+    "message": "取り消せる移動がありません"
+  },
+  "undoConfirmTitle": {
+    "message": "直前の振り分けを取り消しますか？"
+  },
+  "undoConfirmLine": {
+    "message": "$1件を移動前のプロジェクトへ戻します。"
+  },
+  "undoMore": {
+    "message": "…ほか $1件"
+  },
+  "undoNote": {
+    "message": "元が未所属だったチャットはプロジェクトから外します。"
+  },
+  "undoOk": {
+    "message": "取り消す"
+  },
+  "undoing": {
+    "message": "取り消し中…（$1/$2件）"
+  },
+  "undoDone": {
+    "message": "取り消し: $1件を元に戻しました"
+  },
+  "failSuffix": {
+    "message": " / 失敗 $1件"
+  },
+  "dupTitle": {
+    "message": "⚠ 同名プロジェクトが $1組あります"
+  },
+  "dupGroup": {
+    "message": "$1 が $2個: $3"
+  },
+  "dupEmptyNone": {
+    "message": "空の重複はありません（チャット入りは削除しません）"
+  },
+  "deleteDupBtn": {
+    "message": "空の重複 $1件を削除"
+  },
+  "deleteDupTitle": {
+    "message": "空の重複を削除しますか？"
+  },
+  "deleteDupLine1": {
+    "message": "次のプロジェクトを削除します:"
+  },
+  "deleteDupNote": {
+    "message": "チャットが 1 件でも入っていたら削除しません。"
+  },
+  "deleteOk": {
+    "message": "削除する"
+  },
+  "deleting": {
+    "message": "削除中…（$1）"
+  },
+  "inProjectAbort": {
+    "message": "チャットが入っているため中止"
+  },
+  "deleteDone": {
+    "message": "空の重複を $1件削除しました"
+  },
+  "unassignedOnlyStatus": {
+    "message": "未分別のチャットだけを表示しています（新しい順）"
+  },
+  "customGptTag": {
+    "message": "カスタムGPT（移動不可）"
+  },
+  "archivedTag": {
+    "message": "アーカイブ"
+  },
+  "moveTargetPh": {
+    "message": "移動先を選ぶ…"
+  },
+  "cannotMoveCustom": {
+    "message": "移動できません（カスタムGPT）"
+  },
+  "emptyFilter": {
+    "message": "一致するチャットがありません"
+  },
+  "emptyUnassigned": {
+    "message": "未分別のチャットはありません"
+  },
+  "emptyChats": {
+    "message": "チャットがありません"
+  },
+  "progressSelected": {
+    "message": "$1/$2件選択"
+  },
+  "unassignedNeedTarget": {
+    "message": "移動先を選んでから、移動するチャットにチェックを入れてください"
+  },
+  "chooseTargetProject": {
+    "message": "移動先のプロジェクトを選んでください"
+  },
+  "alreadyInTarget": {
+    "message": "選択したチャットはすでに「$1」にあります"
+  },
+  "chooseChats": {
+    "message": "移動するチャットを選んでください"
+  },
+  "moveConfirm": {
+    "message": "$1件を$2移動します。よろしいですか？"
+  },
+  "moveToOne": {
+    "message": "「$1」へ"
+  },
+  "moveToManyItem": {
+    "message": "「$1」$2件"
+  },
+  "movingStatus": {
+    "message": "移動中 $1/$2件…（$3）"
+  },
+  "stopWaitStatus": {
+    "message": "現在の 1 件が終わり次第停止します…"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "loadSummary": {
+    "message": "$1件のチャット / $2件のプロジェクト"
+  },
+  "closeBusyConfirm": {
+    "message": "処理中です。閉じると中断されます。よろしいですか？"
+  },
+  "needLoadFirst": {
+    "message": "一覧の読み込みが終わってから押してください"
+  },
+  "noTargetChats": {
+    "message": "対象のチャットがありません"
+  },
+  "noUnassignedChats": {
+    "message": "プロジェクト未所属のチャットがありません"
+  },
+  "batchProgress": {
+    "message": "全体進捗 $1/$2件（今回 $3件）"
+  },
+  "targetCount": {
+    "message": "対象 $1件"
+  },
+  "restSuffix": {
+    "message": " / 残り $1件"
+  },
+  "inclAssignedSuffix": {
+    "message": " / 所属済みも対象"
+  },
+  "currentProjectSuffix": {
+    "message": "（現在: $1）"
+  },
+  "promptIntro": {
+    "message": "あなたはChatGPTのチャット履歴をプロジェクトに整理する作業を手伝います。"
+  },
+  "promptExisting": {
+    "message": "# 既存プロジェクト（この名前はそのまま使う）"
+  },
+  "promptNone": {
+    "message": "- （なし）"
+  },
+  "promptTitles": {
+    "message": "# チャットのタイトル一覧"
+  },
+  "promptInstructions": {
+    "message": "# 指示"
+  },
+  "promptInst1": {
+    "message": "- 各チャットを内容から推測し、既存プロジェクトのどれかに割り当てる。"
+  },
+  "promptInst2": {
+    "message": "- 既存に合うものは既存名をそのまま使う。合わないものだけ新しいプロジェクト名を提案する。"
+  },
+  "promptInst3": {
+    "message": "- プロジェクトは全体で最大10個程度にまとめる。"
+  },
+  "promptInst4": {
+    "message": "- 判断できないチャットは project を \"未分類\" にする。"
+  },
+  "promptInst5": {
+    "message": "- すべての番号を 1 回ずつ出力する（番号は上の一覧の番号）。"
+  },
+  "promptInstReclass": {
+    "message": "- タイトルに「（現在: …）」があるチャットは既にそのプロジェクトに入っているが、現在の所属が正しいとは限らない。タイトルから判断して付け直せ。"
+  },
+  "promptOutput": {
+    "message": "# 出力形式"
+  },
+  "promptOutputNote": {
+    "message": "次のJSONだけを返す（説明文は書かない。コードブロックは可）:"
+  },
+  "pasteEmpty": {
+    "message": "貼り付け欄が空です"
+  },
+  "promptPasteError": {
+    "message": "これは分別用プロンプトです。ChatGPTの返答（JSON）を貼り付けてください"
+  },
+  "importFirst": {
+    "message": "先に「ChatGPTに分別させる」を押してください"
+  },
+  "jsonFail": {
+    "message": "JSONを読み取れませんでした: $1"
+  },
+  "assignmentsEmpty": {
+    "message": "assignments が空です"
+  },
+  "noUsableRows": {
+    "message": "使える行がありませんでした（番号がすべて範囲外）"
+  },
+  "unclassifiedWord": {
+    "message": "未分類"
+  },
+  "importSummaryMain": {
+    "message": "$1件を反映（未分類 $2件"
+  },
+  "skipOutOfRange": {
+    "message": " / 範囲外 $1"
+  },
+  "skipDup": {
+    "message": " / 重複 $1"
+  },
+  "skipMissing": {
+    "message": " / 回答なし $1"
+  },
+  "summaryClose": {
+    "message": "）"
+  },
+  "groupCount": {
+    "message": "（$1件）"
+  },
+  "chooseTargetPh2": {
+    "message": "（移動先を選ぶ）"
+  },
+  "newProjectOpt": {
+    "message": "（新規作成）$1"
+  },
+  "unchangedTag": {
+    "message": "変更なし"
+  },
+  "emptyChangedOnly": {
+    "message": "変更がある行はありません"
+  },
+  "emptyNoUnassigned": {
+    "message": "未所属のチャットがありません"
+  },
+  "pickProposalStatus": {
+    "message": "適用する提案にチェックを入れてください"
+  },
+  "applyConfirmTitle": {
+    "message": "この内容で実行しますか？"
+  },
+  "applyMoveCount": {
+    "message": "移動するチャット: $1件"
+  },
+  "applyNewProjects": {
+    "message": "新規作成するプロジェクト:"
+  },
+  "applyPerTarget": {
+    "message": "移動先ごとの件数:"
+  },
+  "creatingProject": {
+    "message": "プロジェクトを作成中…（$1）"
+  },
+  "createFail": {
+    "message": "プロジェクト「$1」の作成に失敗しました (HTTP $2)"
+  },
+  "createdProject": {
+    "message": "プロジェクトを作成しました: $1"
+  },
+  "refetchProjects": {
+    "message": "プロジェクト一覧を再取得中…"
+  },
+  "noTargetProject": {
+    "message": "移動先のプロジェクトがありません"
+  },
+  "resultSuccess": {
+    "message": "完了: 成功 $1件"
+  },
+  "resultWithFails": {
+    "message": "完了: 成功 $1件 / 失敗 $2件 / 処理 $3/$4件"
+  },
+  "stoppedSuffix": {
+    "message": "（途中で停止）"
+  },
+  "shiftNone": {
+    "message": "未分別 $1件（変化なし）"
+  },
+  "shiftChange": {
+    "message": "未分別 $1件 → $2件"
+  },
+  "continueRest": {
+    "message": "残り$1件。続けて分別しますか？"
+  },
+  "continueBtn": {
+    "message": "続けて分別する"
+  },
+  "reloadAutoNote": {
+    "message": "2秒後に自動で再読み込みします。"
+  },
+  "reloadFailNote": {
+    "message": "失敗したチャットは上の一覧を確認してください。"
+  },
+  "reloadContinueNote": {
+    "message": "続けて分別すると残りを処理できます。"
+  },
+  "reloadStoppedNote": {
+    "message": "途中で停止しました。"
+  },
+  "reloadBtn": {
+    "message": "再読み込み"
+  },
+  "execute": {
+    "message": "実行する"
+  },
+  "cancel": {
+    "message": "やめる"
+  },
+  "linkFeedback": {
+    "message": "不具合報告・リクエスト"
+  },
+  "linkPrivacy": {
+    "message": "プライバシー"
+  },
+  "linkDonate": {
+    "message": "寄付"
+  },
+  "linkOptions": {
+    "message": "設定"
+  },
+  "ratingText": {
+    "message": "役に立っていれば、Chrome Web Storeで評価をお願いします★"
+  },
+  "ratingRate": {
+    "message": "評価する"
+  },
+  "ratingClose": {
+    "message": "今はしない"
+  },
+  "updateText": {
+    "message": "v$1 に更新しました。新機能のお知らせです。"
+  },
+  "updateDetails": {
+    "message": "変更点を見る"
+  },
+  "tutTitle": {
+    "message": "はじめに（初回だけ表示）"
+  },
+  "tutSkip": {
+    "message": "スキップ"
+  },
+  "tutNext": {
+    "message": "次へ"
+  },
+  "tutStep1": {
+    "message": "「ChatGPTに分別させる」でプロンプトをコピーし、ChatGPTの返答JSONを貼り付けて振り分け案を作れます（コピペ2回）。"
+  },
+  "tutStep2": {
+    "message": "ここでタイトルを絞り込めます。未分別のチャットだけを見ることもできます。"
+  },
+  "tutStep3": {
+    "message": "「未分別を見る」で未所属のチャットだけを表示し、行ごとに移動先を選べます。"
+  },
+  "tutStep4": {
+    "message": "「移動する」でチェックしたチャットをまとめて移動します。直前の移動は取り消せます。"
+  },
+  "unassignedTitle": {
+    "message": "プロジェクトに入っていないチャットだけを表示します"
+  },
+  "undoTitle": {
+    "message": "前回の移動を元のプロジェクトへ戻します"
+  },
+  "movingProgress": {
+    "message": "$1/$2件 移動中…"
+  },
+  "doneProgress": {
+    "message": "$1/$2件 完了"
+  }
+}

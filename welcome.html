@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChatGPT プロジェクト一括移動 — ウェルカム</title>
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="welcomeTitle">ChatGPT プロジェクト一括移動へようこそ</h1>
+      <p data-i18n="welcomeLead">散らかったチャットを、プロジェクトごとにまとめて片付けます。基本の使い方は「コピペ2回」です。</p>
+
+      <div class="steps">
+        <section class="step">
+          <h3 data-i18n="step1Title">① プロンプトを作る</h3>
+          <p data-i18n="step1Body">ChatGPTのタブで拡張アイコンを押してパネルを開き、「ChatGPTに分別させる」を押します。番号付きのチャット一覧がクリップボードにコピーされます。</p>
+        </section>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <section class="step">
+          <h3 data-i18n="step2Title">② ChatGPTに貼り付ける</h3>
+          <p data-i18n="step2Body">ChatGPTの新規チャットを開いて貼り付け、送信します。返ってきたJSONをコピーしてください。</p>
+        </section>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <section class="step">
+          <h3 data-i18n="step3Title">③ パネルに貼り付けて確認</h3>
+          <p data-i18n="step3Body">パネルの貼り付け欄にJSONを貼り、「結果を取り込む」を押します。提案を確認して「提案を適用」を押すまでは移動しません。</p>
+        </section>
+      </div>
+
+      <h2 data-i18n="pinTitle">拡張アイコンをピン留めしよう</h2>
+      <div class="card">
+        <ol class="pin">
+          <li data-i18n="pinStep1">ツールバー右上のパズルピース（拡張機能メニュー）をクリック</li>
+          <li data-i18n="pinStep2">「ChatGPT プロジェクト一括移動」の横のピンを押す</li>
+          <li data-i18n="pinStep3">ツールバーにアイコンが出たら、chatgpt.com のタブでクリックしてパネルを開閉できます</li>
+          <li data-i18n="pinStep4">キーボードの Ctrl+Shift+P（Macは Command+Shift+P）でも開閉できます。chrome://extensions/shortcuts で変更できます。</li>
+        </ol>
+      </div>
+
+      <div class="row">
+        <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener" data-i18n="welcomeOpenChatgpt">ChatGPTを開く</a>
+        <a class="btn secondary" href="options.html" data-i18n="welcomeOptions">設定を開く</a>
+        <a href="privacy.html" data-i18n="welcomePrivacy">プライバシーポリシー</a>
+      </div>
+
+      <p class="note" data-i18n="welcomeNote">注意: この拡張はOpenAIの非公開内部APIを使います。仕様変更で動かなくなることがあります。まず2〜3件でテストしてください。</p>
+    </main>
+    <script src="page-i18n.js"></script>
+    <script>
+      window.applyPageI18n?.();
+    </script>
+  </body>
+</html>

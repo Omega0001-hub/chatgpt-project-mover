@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="privacyTitle">プライバシーポリシー — ChatGPT プロジェクト一括移動</title>
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="privacyTitle">プライバシーポリシー — ChatGPT プロジェクト一括移動</h1>
+      <p class="muted" data-i18n="privacyUpdated">最終更新: 2026年</p>
+      <div class="card">
+        <p data-i18n="privacyP1">この拡張は、chatgpt.com 上でチャットをプロジェクトへ移動するために使います。</p>
+        <p data-i18n="privacyP2">収集する情報: ありません。利用状況の解析、トラッキング、広告、個人情報の収集は行いません。</p>
+        <p data-i18n="privacyP3">通信: chatgpt.com の内部APIのみです。GitHubや寄付ページなどの外部リンクを開く場合だけ、そのサイトへの通信が発生します（利用者自身のクリック時のみ）。</p>
+        <p data-i18n="privacyP4">ローカル保存: パネル幅、言語・テーマ設定、チュートリアル表示済みフラグ、移動ログ（直前の取り消し用）、累計成功件数、表示済みバージョンだけを chrome.storage.local に保存します。外部送信はしません。</p>
+        <p data-i18n="privacyP5">トークン: アクセストークンは保存せず、ページのログインセッションから毎回取得してメモリ上でのみ使います。チャット本文は取得・送信しません。</p>
+        <p data-i18n="privacyP6">削除: 設定ページのリセットや、拡張のアンインストールで保存データは消えます。</p>
+      </div>
+      <p class="links">
+        <a href="options.html" data-i18n="linkOptions">設定</a>
+        <a href="welcome.html" data-i18n="welcomeTitle">ChatGPT プロジェクト一括移動へようこそ</a>
+      </p>
+    </main>
+    <script src="page-i18n.js"></script>
+    <script>
+      window.applyPageI18n?.();
+    </script>
+  </body>
+</html>

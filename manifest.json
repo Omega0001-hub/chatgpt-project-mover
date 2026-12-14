@@ -1,18 +1,35 @@
 {
   "manifest_version": 3,
-  "name": "ChatGPT プロジェクト一括移動",
-  "version": "0.3.0",
-  "description": "chatgpt.com のチャットを既存のプロジェクトへ順番に移動します（自分用）。",
+  "default_locale": "ja",
+  "name": "__MSG_appName__",
+  "version": "0.4.0",
+  "description": "__MSG_appDesc__",
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",
     "128": "icon128.png"
   },
   "action": {
-    "default_title": "プロジェクト一括移動を開く/閉じる",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html"
   },
-  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-panel": {
+      "description": "__MSG_cmdTogglePanel__",
+      "suggested_key": {
+        "default": "Ctrl+Shift+P",
+        "mac": "Command+Shift+P"
+      }
+    }
+  },
+  "permissions": ["storage", "contextMenus"],
   "host_permissions": ["https://chatgpt.com/*"],
   "content_scripts": [
     {

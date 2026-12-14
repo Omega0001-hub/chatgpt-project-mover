@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="optionsTitle">設定 — ChatGPT プロジェクト一括移動</title>
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="optionsTitle">設定 — ChatGPT プロジェクト一括移動</h1>
+
+      <label class="field">
+        <span class="label" data-i18n="optLanguage">言語</span>
+        <select id="lang">
+          <option value="auto" data-i18n="optLanguageAuto">自動（ブラウザの言語）</option>
+          <option value="ja" data-i18n="optLanguageJa">日本語</option>
+          <option value="en" data-i18n="optLanguageEn">English</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="label" data-i18n="optTheme">テーマ（パネル）</span>
+        <select id="theme">
+          <option value="auto" data-i18n="optThemeAuto">自動（ChatGPTに追随）</option>
+          <option value="dark" data-i18n="optThemeDark">ダーク</option>
+          <option value="light" data-i18n="optThemeLight">ライト</option>
+        </select>
+      </label>
+
+      <p class="saved" id="saved" hidden data-i18n="optSaved">保存しました。</p>
+
+      <h2 data-i18n="optResetWidth">パネル幅をリセット</h2>
+      <p><button type="button" class="reset" id="reset-width" data-i18n="optResetWidthBtn">リセットする</button></p>
+
+      <h2 data-i18n="optResetTutorial">初回チュートリアルを再表示</h2>
+      <p><button type="button" class="reset" id="reset-tutorial" data-i18n="optResetTutorialBtn">再表示できるようにする</button></p>
+
+      <h2 data-i18n="optResetRating">評価依頼をリセット</h2>
+      <p><button type="button" class="reset" id="reset-rating" data-i18n="optResetRatingBtn">リセットする</button></p>
+
+      <h2 data-i18n="optLinksTitle">リンク</h2>
+      <div class="links">
+        <a href="privacy.html" data-i18n="optPrivacy">プライバシーポリシー</a>
+        <a href="changelog.html" data-i18n="optChangelog">更新履歴</a>
+        <a href="welcome.html" data-i18n="optWelcome">ウェルカムページ</a>
+        <a id="donate-link" href="#" target="_blank" rel="noopener" data-i18n="optDonate">寄付（任意）</a>
+        <a id="github-link" href="https://github.com/Omega0001-hub/chatgpt-project-mover" target="_blank" rel="noopener" data-i18n="optGithub">GitHubリポジトリ</a>
+      </div>
+
+      <h2 data-i18n="optShare">シェア</h2>
+      <div class="links">
+        <a id="share-x" href="#" target="_blank" rel="noopener" data-i18n="optShareX">Xでシェア</a>
+      </div>
+
+      <p class="muted"><span data-i18n="optVersion">バージョン</span>: <span id="version">0.4.0</span></p>
+      <p class="muted" data-i18n="optNote">設定はこのPCの拡張ストレージにだけ保存されます。外部送信はしません。</p>
+    </main>
+    <script src="page-i18n.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -19,6 +19,18 @@
       #guide[hidden] {
         display: none;
       }
+      @media (prefers-color-scheme: light) {
+        html,
+        body {
+          background: #fff;
+        }
+        body {
+          color: #171717;
+        }
+        .note {
+          color: #5f6368 !important;
+        }
+      }
       p {
         margin: 0 0 12px;
         font-size: 13px;
@@ -48,10 +60,14 @@
   </head>
   <body>
     <div id="guide" hidden>
-      <p>この拡張は ChatGPT のサイト上で使えます。</p>
-      <button id="open" type="button">ChatGPTを開く</button>
-      <p class="note">ChatGPTのタブで何も起きないときは、ページを再読み込みしてからもう一度押してください。</p>
+      <p data-i18n="popupGuide">この拡張は ChatGPT のサイト上で使えます。</p>
+      <button id="open" type="button" data-i18n="popupOpenChatgpt">ChatGPTを開く</button>
+      <p class="note" data-i18n="popupNote">ChatGPTのタブで何も起きないときは、ページを再読み込みしてからもう一度押してください。</p>
     </div>
+    <script src="page-i18n.js"></script>
+    <script>
+      window.applyPageI18n?.();
+    </script>
     <script src="popup.js"></script>
   </body>
 </html>

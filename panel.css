@@ -690,3 +690,283 @@
   opacity: 0.45;
   cursor: default;
 }
+
+/* 定番構成（v0.4.0）: パネル下部のリンク群・お知らせ・チュートリアル */
+.cpm-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid #2f2f2f;
+  padding-top: 8px;
+}
+.cpm-linkbtn {
+  font-size: 11px;
+  color: #b4b4b4;
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  padding: 3px 9px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+}
+.cpm-linkbtn:hover {
+  color: #fff;
+  border-color: #565656;
+}
+#cpm-version {
+  font-weight: 700;
+  color: #8ad9c3;
+}
+.cpm-linkbtn--donate {
+  color: #ffd08a;
+  border-color: #8a6d2f;
+}
+.cpm-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #10a37f;
+  border-radius: 8px;
+  background: #10362c;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.cpm-notice--rating {
+  border-color: #d99b3d;
+  background: #3b3021;
+}
+.cpm-notice[hidden],
+.cpm-tutorial[hidden],
+.cpm-links[hidden] {
+  display: none;
+}
+.cpm-notice button {
+  border: 1px solid #565656;
+  border-radius: 6px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.cpm-tutorial {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 2px solid #10a37f;
+  border-radius: 10px;
+  background: #1b1b1b;
+  padding: 10px 12px;
+}
+.cpm-tutorial-title {
+  font-weight: 700;
+  color: #8ad9c3;
+}
+.cpm-tutorial-body {
+  font-size: 12px;
+}
+.cpm-tutorial-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.cpm-tutorial-actions button {
+  border: 1px solid #565656;
+  border-radius: 6px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.cpm-tutorial-actions button.cpm-primary {
+  background: #10a37f;
+  border-color: #10a37f;
+  color: #fff;
+  font-weight: 600;
+}
+.cpm-tutorial-on {
+  box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.55) !important;
+  position: relative;
+  z-index: 6;
+}
+
+/* ライトテーマ（ChatGPTが明色のとき／設定でライトを選んだとき） */
+#cpm-root.cpm-light #cpm-panel {
+  background: #ffffff;
+  color: #171717;
+  border-left-color: #d9d9d9;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
+}
+#cpm-root.cpm-light .cpm-x {
+  color: #666;
+}
+#cpm-root.cpm-light .cpm-x:hover {
+  color: #111;
+}
+#cpm-root.cpm-light #cpm-back,
+#cpm-root.cpm-light .cpm-unassigned-btn,
+#cpm-root.cpm-light #cpm-move,
+#cpm-root.cpm-light #cpm-stop,
+#cpm-root.cpm-light #cpm-apply,
+#cpm-root.cpm-light #cpm-undo,
+#cpm-root.cpm-light .cpm-reload button,
+#cpm-root.cpm-light .cpm-confirm-actions button,
+#cpm-root.cpm-light .cpm-notice button,
+#cpm-root.cpm-light .cpm-tutorial-actions button {
+  border-color: #d0d0d0;
+  background: #f4f4f4;
+  color: #171717;
+}
+#cpm-root.cpm-light #cpm-back:hover,
+#cpm-root.cpm-light .cpm-unassigned-btn:hover,
+#cpm-root.cpm-light #cpm-move:hover,
+#cpm-root.cpm-light #cpm-stop:hover,
+#cpm-root.cpm-light #cpm-apply:hover,
+#cpm-root.cpm-light #cpm-undo:hover {
+  background: #ececec;
+}
+#cpm-root.cpm-light #cpm-filter,
+#cpm-root.cpm-light #cpm-project,
+#cpm-root.cpm-light #cpm-paste-text,
+#cpm-root.cpm-light .cpm-psel {
+  border-color: #d0d0d0;
+  background: #ffffff;
+  color: #171717;
+}
+#cpm-root.cpm-light .cpm-status {
+  color: #666;
+}
+#cpm-root.cpm-light .cpm-status--error {
+  color: #b3261e;
+}
+#cpm-root.cpm-light .cpm-list {
+  border-color: #e3e3e0;
+  background: #ffffff;
+}
+#cpm-root.cpm-light .cpm-row:hover {
+  background: #f7f7f5;
+}
+#cpm-root.cpm-light .cpm-row,
+#cpm-root.cpm-light .cpm-pitem {
+  border-bottom-color: #eee;
+}
+#cpm-root.cpm-light .cpm-tag {
+  color: #555;
+  background: #f0f0ee;
+}
+#cpm-root.cpm-light .cpm-tag--proj {
+  color: #0d8b6c;
+  background: #e3f2ec;
+}
+#cpm-root.cpm-light .cpm-tag--warn {
+  color: #8a5a12;
+  background: #fdf0dd;
+}
+#cpm-root.cpm-light .cpm-unassigned-count {
+  color: #9a6700;
+}
+#cpm-root.cpm-light .cpm-unassigned-count--done {
+  color: #0d8b6c;
+}
+#cpm-root.cpm-light .cpm-paste {
+  border-color: #e3e3e0;
+  background: #f7f7f5;
+}
+#cpm-root.cpm-light .cpm-paste-note {
+  color: #666;
+}
+#cpm-root.cpm-light .cpm-banner {
+  background: #e6f4ef;
+  color: #171717;
+}
+#cpm-root.cpm-light .cpm-banner-title {
+  color: #0d8b6c;
+}
+#cpm-root.cpm-light .cpm-banner--warn {
+  background: #fdf0dd;
+}
+#cpm-root.cpm-light .cpm-banner--warn .cpm-banner-title {
+  color: #8a5a12;
+}
+#cpm-root.cpm-light .cpm-group {
+  color: #0d8b6c;
+  background: #f0f0ee;
+  border-bottom-color: #e3e3e0;
+}
+#cpm-root.cpm-light .cpm-reclass {
+  color: #555;
+}
+#cpm-root.cpm-light #cpm-root .cpm-reclass input[type='checkbox'],
+#cpm-root.cpm-light #cpm-root .cpm-group input[type='checkbox'] {
+  background: #ffffff;
+  border-color: #999;
+}
+#cpm-root.cpm-light .cpm-done {
+  border-color: #ddd;
+  background: #f7f7f5;
+}
+#cpm-root.cpm-light .cpm-result {
+  color: #0d8b6c;
+}
+#cpm-root.cpm-light .cpm-result--warn {
+  color: #9a6700;
+}
+#cpm-root.cpm-light .cpm-confirm {
+  background: rgba(0, 0, 0, 0.35);
+}
+#cpm-root.cpm-light .cpm-confirm-card {
+  border-color: #ddd;
+  background: #ffffff;
+}
+#cpm-root.cpm-light .cpm-confirm-body {
+  color: #333;
+}
+#cpm-root.cpm-light .cpm-dup {
+  background: #fdf0dd;
+}
+#cpm-root.cpm-light .cpm-dup-line {
+  color: #6b4e12;
+}
+#cpm-root.cpm-light .cpm-dup-btn {
+  background: #f7e3bb;
+  color: #6b4e12;
+}
+#cpm-root.cpm-light .cpm-shift {
+  color: #555;
+}
+#cpm-root.cpm-light .cpm-links {
+  border-top-color: #e3e3e0;
+}
+#cpm-root.cpm-light .cpm-linkbtn {
+  color: #555;
+  border-color: #d0d0d0;
+  background: #ffffff;
+}
+#cpm-root.cpm-light .cpm-linkbtn:hover {
+  color: #111;
+}
+#cpm-root.cpm-light #cpm-version {
+  color: #0d8b6c;
+}
+#cpm-root.cpm-light .cpm-linkbtn--donate {
+  color: #8a5a12;
+  border-color: #d99b3d;
+}
+#cpm-root.cpm-light .cpm-notice {
+  background: #e6f4ef;
+  color: #171717;
+}
+#cpm-root.cpm-light .cpm-notice--rating {
+  background: #fdf0dd;
+}
+#cpm-root.cpm-light .cpm-tutorial {
+  background: #ffffff;
+}
+#cpm-root.cpm-light .cpm-tutorial-title {
+  color: #0d8b6c;
+}
+
