@@ -260,7 +260,7 @@
     "movingProgress": "$1/$2 moving…",
     "doneProgress": "$1/$2 done"
   };
-  let LANG = (() => { try { return /^en/i.test(chrome.i18n?.getUILanguage?.() || '') ? 'en' : 'ja'; } catch { return 'ja'; } })();
+  let LANG = (() => { try { return /^ja/i.test(chrome.i18n?.getUILanguage?.() || '') ? 'ja' : 'en'; } catch { return 'en'; } })();
   const t = (key, ja, subs) => {
     let out = LANG === 'en' && EN_DICT[key] ? EN_DICT[key] : ja;
     if (Array.isArray(subs)) subs.forEach((v, i) => { out = String(out).replaceAll('$' + (i + 1), String(v)); });

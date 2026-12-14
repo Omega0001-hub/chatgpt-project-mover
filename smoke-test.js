@@ -56,7 +56,7 @@ global.location = {
 };
 global.confirm = () => true;
 let onMessage = null;
-global.chrome = {
+global.chrome = { i18n: { getUILanguage: () => 'ja' },
   runtime: {
     onMessage: { addListener: (fn) => { onMessage = fn; } },
   },

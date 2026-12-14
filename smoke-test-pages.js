@@ -6,7 +6,7 @@ const root = __dirname;
 
 // manifest の定番構成
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
-assert.strictEqual(manifest.default_locale, 'ja', 'default_locale ja');
+assert.strictEqual(manifest.default_locale, 'en', 'default_locale en');
 assert.strictEqual(manifest.version, '0.4.0', 'version 0.4.0');
 assert(manifest.permissions.includes('contextMenus'), 'contextMenus permission');
 assert.strictEqual(manifest.background.service_worker, 'background.js', 'service worker');

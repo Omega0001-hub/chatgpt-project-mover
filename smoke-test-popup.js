@@ -14,7 +14,7 @@ function run({ tabId = 1, contentScriptAnswers = true } = {}) {
 
   global.document = { getElementById: (id) => (id === 'guide' ? guide : id === 'open' ? open : null) };
   global.window = { close: () => { closed++; } };
-  global.chrome = {
+  global.chrome = { i18n: { getUILanguage: () => 'ja' },
     runtime: { lastError: null },
     tabs: {
       query: (q, cb) => cb(tabId ? [{ id: tabId }] : []),

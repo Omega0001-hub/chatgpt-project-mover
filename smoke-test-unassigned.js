@@ -51,7 +51,7 @@ global.document = {
 global.location = { reload: () => {}, assign: () => {} };
 global.confirm = () => true;
 let onMessage = null;
-global.chrome = {
+global.chrome = { i18n: { getUILanguage: () => 'ja' },
   runtime: { onMessage: { addListener: (fn) => { onMessage = fn; } }, lastError: null },
   storage: { local: { get: (k, cb) => cb({}), set: (o, cb) => cb && cb(), remove: (k, cb) => cb && cb() } },
 };
