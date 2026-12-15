@@ -137,9 +137,6 @@
   "optWelcome": {
     "message": "Welcome page"
   },
-  "optDonate": {
-    "message": "Donate (optional)"
-  },
   "optShare": {
     "message": "Share"
   },
@@ -614,17 +611,14 @@
   "linkPrivacy": {
     "message": "Privacy"
   },
-  "linkDonate": {
-    "message": "Donate"
-  },
   "linkOptions": {
     "message": "Settings"
   },
   "ratingText": {
-    "message": "If this helped, please rate it on the Chrome Web Store ★"
+    "message": "If this helped, a star on GitHub would be appreciated."
   },
   "ratingRate": {
-    "message": "Rate"
+    "message": "Open GitHub"
   },
   "ratingClose": {
     "message": "No thanks"
@@ -667,5 +661,8 @@
   },
   "doneProgress": {
     "message": "$1/$2 done"
+  },
+  "linkGithub": {
+    "message": "GitHub (Star)"
   }
 }

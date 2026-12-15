@@ -137,9 +137,6 @@
   "optWelcome": {
     "message": "ウェルカムページ"
   },
-  "optDonate": {
-    "message": "寄付（任意）"
-  },
   "optShare": {
     "message": "シェア"
   },
@@ -614,17 +611,14 @@
   "linkPrivacy": {
     "message": "プライバシー"
   },
-  "linkDonate": {
-    "message": "寄付"
-  },
   "linkOptions": {
     "message": "設定"
   },
   "ratingText": {
-    "message": "役に立っていれば、Chrome Web Storeで評価をお願いします★"
+    "message": "???????GitHub???????????????????"
   },
   "ratingRate": {
-    "message": "評価する"
+    "message": "GitHub???"
   },
   "ratingClose": {
     "message": "今はしない"
@@ -667,5 +661,8 @@
   },
   "doneProgress": {
     "message": "$1/$2件 完了"
+  },
+  "linkGithub": {
+    "message": "GitHub?????"
   }
 }

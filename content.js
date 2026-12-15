@@ -32,8 +32,7 @@
   const CPM_VERSION = (() => { try { return chrome.runtime.getManifest?.().version || '0.4.0'; } catch { return '0.4.0'; } })();
   const GITHUB_REPO_URL = 'https://github.com/Omega0001-hub/chatgpt-project-mover';
   const GITHUB_ISSUES_URL = GITHUB_REPO_URL + '/issues/new?title=' + encodeURIComponent('[不具合報告]');
-  const DONATE_URL = GITHUB_REPO_URL; // KE が後で寄付ページURLに差し替える
-  const WEBSTORE_URL = 'https://chromewebstore.google.com/'; // 公開後に評価ページURLへ差し替える
+  const WEBSTORE_URL = GITHUB_REPO_URL; // ???????URL??????????GitHub?
   const RATING_THRESHOLD = 30; // 分別成功が累計この件数に達したら評価をお願いする（1回だけ）
   const EN_DICT = {
     "appName": "ChatGPT Project Bulk Mover",
@@ -82,7 +81,6 @@
     "optPrivacy": "Privacy policy",
     "optChangelog": "Changelog",
     "optWelcome": "Welcome page",
-    "optDonate": "Donate (optional)",
     "optShare": "Share",
     "optShareX": "Share on X",
     "optGithub": "GitHub repository",
@@ -239,12 +237,12 @@
     "reloadBtn": "Reload",
     "execute": "Run",
     "cancel": "Cancel",
-    "linkFeedback": "Feedback / issues",
+"linkFeedback": "Feedback / issues",
+    "linkGithub": "GitHub (Star)",
     "linkPrivacy": "Privacy",
-    "linkDonate": "Donate",
     "linkOptions": "Settings",
-    "ratingText": "If this helped, please rate it on the Chrome Web Store ★",
-    "ratingRate": "Rate",
+    "ratingText": "If this helped, a star on GitHub would be appreciated.",
+    "ratingRate": "Open GitHub",
     "ratingClose": "No thanks",
     "updateText": "Updated to v$1. See what's new.",
     "updateDetails": "What's new",
@@ -705,7 +703,14 @@
     href: GITHUB_ISSUES_URL,
     target: '_blank',
     rel: 'noopener noreferrer',
-    text: t('linkFeedback', '不具合報告・リクエスト'),
+    text: t('linkFeedback', '???????????'),
+  });
+  const githubLinkEl = h('a', {
+    class: 'cpm-linkbtn',
+    href: GITHUB_REPO_URL,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    text: t('linkGithub', 'GitHub'),
   });
   const privacyLinkEl = h('button', {
     class: 'cpm-linkbtn',
@@ -713,20 +718,13 @@
     text: t('linkPrivacy', 'プライバシー'),
     on: { click: () => openExtPage('privacy.html') },
   });
-  const donateLinkEl = h('a', {
-    class: 'cpm-linkbtn cpm-linkbtn--donate',
-    href: DONATE_URL,
-    target: '_blank',
-    rel: 'noopener noreferrer',
-    text: t('linkDonate', '寄付'),
-  });
   const optionsBtnEl = h('button', {
     class: 'cpm-linkbtn',
     type: 'button',
     text: t('linkOptions', '設定'),
     on: { click: () => openExtPage('options.html') },
   });
-  const linksEl = h('div', { id: 'cpm-links', class: 'cpm-links' }, versionBtnEl, feedbackLinkEl, privacyLinkEl, donateLinkEl, optionsBtnEl);
+  const linksEl = h('div', { id: 'cpm-links', class: 'cpm-links' }, versionBtnEl, feedbackLinkEl, githubLinkEl, privacyLinkEl, optionsBtnEl);
   const updateEl = h('div', { id: 'cpm-update', class: 'cpm-notice', hidden: 'hidden' });
   const ratingEl = h('div', { id: 'cpm-rating', class: 'cpm-notice cpm-notice--rating', hidden: 'hidden' });
   const tutorialEl = h('div', { id: 'cpm-tutorial', class: 'cpm-tutorial', hidden: 'hidden' });
@@ -845,8 +843,7 @@
     versionBtnEl.setAttribute('title', t('changelogTitle', '更新履歴'));
     feedbackLinkEl.textContent = t('linkFeedback', '不具合報告・リクエスト');
     privacyLinkEl.textContent = t('linkPrivacy', 'プライバシー');
-    donateLinkEl.textContent = t('linkDonate', '寄付');
-    optionsBtnEl.textContent = t('linkOptions', '設定');
+      optionsBtnEl.textContent = t('linkOptions', '設定');
     resizeHandle.setAttribute('title', t('resizeTitle', 'ドラッグで幅を変更'));
     renderUndoButton();
     renderUnassignedCount();
@@ -941,13 +938,13 @@
 
   function showRating() {
     ratingEl.replaceChildren(
-      h('span', { text: t('ratingText', '役に立っていれば、Chrome Web Storeで評価をお願いします★') }),
+      h('span', { text: t('ratingText', '???????GitHub???????????????????') }),
       h('a', {
         class: 'cpm-linkbtn',
         href: WEBSTORE_URL,
         target: '_blank',
         rel: 'noopener noreferrer',
-        text: t('ratingRate', '評価する'),
+        text: t('ratingRate', 'GitHub???'),
         on: { click: () => { storeSet(STORE_KEYS.ratingDone, true); ratingEl.hidden = true; } },
       }),
       h('button', {

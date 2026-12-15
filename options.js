@@ -1,8 +1,6 @@
 // 設定ページ。言語・テーマの保存と、各種リセットだけを行う（外部送信なし）。
 'use strict';
 
-// KE が後で差し替える場所: 寄付リンクとシェア用URL。
-const DONATE_URL = 'https://github.com/Omega0001-hub/chatgpt-project-mover';
 const REPO_URL = 'https://github.com/Omega0001-hub/chatgpt-project-mover';
 
 const langSelect = document.getElementById('lang');
@@ -56,8 +54,6 @@ document.getElementById('reset-width')?.addEventListener('click', () => storeRem
 document.getElementById('reset-tutorial')?.addEventListener('click', () => storeRemove('cpmTutorialSeen'));
 document.getElementById('reset-rating')?.addEventListener('click', () => storeRemove(['cpmRatingDone', 'cpmSuccessCount']));
 
-const donateLink = document.getElementById('donate-link');
-if (donateLink) donateLink.href = DONATE_URL;
 
 const shareX = document.getElementById('share-x');
 if (shareX) {

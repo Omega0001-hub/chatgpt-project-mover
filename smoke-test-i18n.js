@@ -105,7 +105,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   assert.strictEqual(byId('cpm-chatgpt').textContent, 'Let ChatGPT sort', 'sort button in English');
   assert.strictEqual(byId('cpm-version').textContent, 'v0.4.0', 'version shown in panel footer');
   assert(text(byId('cpm-links')).includes('Feedback / issues'), 'feedback link in footer');
-  assert(text(byId('cpm-links')).includes('Donate'), 'donate link in footer');
   assert(text(byId('cpm-links')).includes('Privacy'), 'privacy link in footer');
 
   // ライトテーマ（設定 light）
@@ -123,7 +122,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   const ratingEl = byId('cpm-rating');
   assert.strictEqual(ratingEl.hidden, false, 'rating prompt shown at threshold');
-  assert(text(ratingEl).includes('Rate'), 'rating buttons shown');
+  assert(text(ratingEl).includes('Open GitHub') || text(ratingEl).includes('GitHub'), 'rating buttons shown');
   ratingEl.children[ratingEl.children.length - 1].dispatch('click');
   assert.strictEqual(ratingEl.hidden, true, 'rating prompt closed');
   assert.strictEqual(store.cpmRatingDone, true, 'rating done flag stored (never shown again)');

@@ -85,7 +85,6 @@ global.fetch = async (url) => {
   }
   eval(fs.readFileSync(path.join(root, 'options.js'), 'utf8'));
   assert.strictEqual(getEl('version').textContent, '0.4.0', 'options shows version');
-  assert(getEl('donate-link').href.includes('github.com'), 'donate link set');
   assert(getEl('share-x').href.includes('twitter.com/intent/tweet'), 'X share link set');
   assert.strictEqual(getEl('lang').value, 'ja', 'stored language restored');
   assert.strictEqual(getEl('theme').value, 'dark', 'stored theme restored');

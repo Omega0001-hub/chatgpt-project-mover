@@ -719,10 +719,6 @@
   font-weight: 700;
   color: #8ad9c3;
 }
-.cpm-linkbtn--donate {
-  color: #ffd08a;
-  border-color: #8a6d2f;
-}
 .cpm-notice {
   display: flex;
   flex-wrap: wrap;
@@ -952,11 +948,7 @@
 #cpm-root.cpm-light #cpm-version {
   color: #0d8b6c;
 }
-#cpm-root.cpm-light .cpm-linkbtn--donate {
-  color: #8a5a12;
-  border-color: #d99b3d;
-}
-#cpm-root.cpm-light .cpm-notice {
+#cpm-root.cpm-light #cpm-root.cpm-light .cpm-notice {
   background: #e6f4ef;
   color: #171717;
 }
